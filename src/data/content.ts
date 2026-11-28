@@ -5,6 +5,7 @@ export type ProjectCategory = "all" | "ai" | "hackathon" | "university";
 export interface ProjectItem {
   id: string;
   category: Exclude<ProjectCategory, "all">;
+  accent: "violet" | "teal" | "orange";
   title: string;
   subtitle: string;
   summary: string;
@@ -23,6 +24,7 @@ export interface WorkflowStep {
   title: string;
   description: string;
   toolTag: string;
+  accent: "orange" | "violet" | "teal";
 }
 
 export interface RoadmapItem {
@@ -35,6 +37,7 @@ export interface RoadmapItem {
 export interface InterestItem {
   title: string;
   description: string;
+  accent: "violet" | "orange" | "teal";
 }
 
 export interface SiteContent {
@@ -53,11 +56,14 @@ export interface SiteContent {
     badge: string;
     greeting: string;
     name: string;
-    role: string;
+    roleHighlight: string;
+    roleSuffix: string;
     lead: string;
     primaryCta: string;
     secondaryCta: string;
-    facts: { label: string; value: string }[];
+    terminalTitle: string;
+    terminalLines: { prompt: string; output: string; color: "teal" | "orange" | "violet" }[];
+    stats: { label: string; value: string; sub: string; accent: "orange" | "teal" | "violet" }[];
   };
   about: {
     eyebrow: string;
@@ -68,10 +74,11 @@ export interface SiteContent {
     program: string;
     gpaLabel: string;
     gpaValue: string;
-    groupLabel: string;
+    locationLabel: string;
     stackTitle: string;
     stackGroups: {
       label: string;
+      accent: "teal" | "violet" | "orange";
       items: string[];
     }[];
   };
@@ -138,269 +145,318 @@ export const CONTENT: Record<Locale, SiteContent> = {
     nav: {
       about: "Обо мне",
       projects: "Проекты",
-      aiWorkflow: "Работа с AI",
+      aiWorkflow: "AI-подход",
       learning: "Цели",
-      contact: "Контакты",
+      contact: "Контакт",
     },
     hero: {
-      badge: "Мини-задание · SkyWhisper & MonoLotus",
-      greeting: "Привет, я",
+      badge: "SkyWhisper & MonoLotus · Mini-task",
+      greeting: "Астана, Казахстан · 17 лет",
       name: "Жалгас Нурдаулет",
-      role: "Студент 1 курса Big Data Analysis · Строю проекты с AI",
-      lead: "Мне 17 лет, я из Астаны. Быстро осваиваю новые технологии, использую Claude Code, Codex и Antigravity для реальных задач — от хакатонов и прототипов до зарубежного YouTube-канала. Хочу выпускать живые продукты и вырасти в AI Product Engineer.",
+      roleHighlight: "AI-разработчик (Стажёр)",
+      roleSuffix: "· Big Data Analysis & AI Workflows",
+      lead: "Быстро осваиваю новые технологии и превращаю идеи в работающие системы с помощью Claude Code, Codex и Antigravity — от хакатонов на Python/Docker до англоязычного YouTube-канала. Хочу выпускать живые продукты и вырасти в AI Product Engineer.",
       primaryCta: "Написать в Telegram",
       secondaryCta: "Смотреть проекты",
-      facts: [
-        { label: "Университет", value: "Astana IT University · 1 курс" },
-        { label: "Направление", value: "Big Data Analysis · GPA 3.57" },
-        { label: "Локация", value: "Астана, Казахстан (UTC+5)" },
-        { label: "AI-инструменты", value: "Claude Code · Codex · Antigravity" },
+      terminalTitle: "claude-code — session",
+      terminalLines: [
+        {
+          prompt: "whoami",
+          output: "Zhalgas Nurdaulet · Astana IT University (Big Data)",
+          color: "teal",
+        },
+        {
+          prompt: "stack --ai",
+          output: "Claude Code · Codex · Antigravity · Next.js · Python · SQL",
+          color: "violet",
+        },
+        {
+          prompt: "goal --next",
+          output: "Ship production features → Grow into AI Product Engineer",
+          color: "orange",
+        },
+      ],
+      stats: [
+        {
+          label: "Университет",
+          value: "AITU",
+          sub: "Big Data Analysis · 1 курс",
+          accent: "teal",
+        },
+        {
+          label: "Успеваемость",
+          value: "GPA 3.57",
+          sub: "Сильная база в SQL и данных",
+          accent: "orange",
+        },
+        {
+          label: "Портфолио",
+          value: "6 проектов",
+          sub: "AI, хакатон и архитектура БД",
+          accent: "violet",
+        },
       ],
     },
     about: {
-      eyebrow: "01 · Обо мне и обучении",
-      title: "Быстро учусь через практику и реальные задачи",
+      eyebrow: "01 // Профиль и стек",
+      title: "Учусь через практику, код и реальные запуски",
       paragraphs: [
-        "Я учусь на 1 курсе Astana IT University по направлению «Анализ больших данных» (группа BDA-2602). Первый триместр закрыл с GPA 3.57 — мне нравится разбираться в структуре данных, SQL, алгоритмах и системной логике.",
-        "Параллельно с учёбой я активно работаю с AI-инструментами: собираю прототипы, участвую в хакатонах и автоматизирую продакшен контента. Даже если технология мне пока не знакома досконально, я умею быстро читать код, разбираться в документации и доводить задачу до работающего результата.",
+        "Учусь на 1 курсе Astana IT University по направлению «Анализ больших данных» (GPA 3.57). Люблю системную логику: реляционные базы данных, SQL, алгоритмы и чистую архитектуру.",
+        "Вне пар постоянно собираю проекты с AI-агентами: участвую в хакатонах, прототипирую веб-сервисы и автоматизирую продакшен контента на международную аудиторию. Быстро читаю чужой код и довожу задачи до рабочего результата.",
       ],
       educationTitle: "Образование",
-      university: "Astana IT University (AITU)",
-      program: "Анализ больших данных (Big Data Analysis), 1 курс",
-      gpaLabel: "GPA за 1-й триместр",
+      university: "Astana IT University",
+      program: "Big Data Analysis · 1 курс",
+      gpaLabel: "GPA",
       gpaValue: "3.57",
-      groupLabel: "Группа BDA-2602 · 2026",
-      stackTitle: "Стек и инструменты",
+      locationLabel: "Астана · UTC+5",
+      stackTitle: "Технологии и инструменты",
       stackGroups: [
         {
-          label: "База и разработка",
-          items: ["Python", "SQL", "C++", "Git", "Docker", "REST API", "Excel"],
-        },
-        {
           label: "AI-разработка",
+          accent: "violet",
           items: ["Claude Code", "Codex", "Antigravity"],
         },
         {
-          label: "Веб-стек (эта страница и практика)",
+          label: "Языки и инженерия",
+          accent: "teal",
+          items: ["Python", "SQL", "C++", "Git", "Docker", "REST API", "Excel"],
+        },
+        {
+          label: "Веб и продакшен",
+          accent: "orange",
           items: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
         },
       ],
     },
     projects: {
-      eyebrow: "02 · Проекты",
+      eyebrow: "02 // Проекты",
       title: "Что я уже собирал и запускал",
       subtitle:
-        "Микс из AI-пайплайнов, первого хакатона на два трека, прототипов и учебных систем. Нажмите на карточку, чтобы раскрыть технические детали.",
+        "Реальные работы: медиа-пайплайн на Claude Code, два трека на хакатоне Buildathon Ohio, AI-прототип и проектирование защищённых БД.",
       filters: {
-        all: "Все (6)",
+        all: "Все · 6",
         ai: "AI и контент",
         hackathon: "Хакатоны",
-        university: "Учёба и данные",
+        university: "Базы данных",
       },
-      expandLabel: "Подробнее",
+      expandLabel: "Технические детали",
       collapseLabel: "Свернуть",
       items: [
         {
           id: "youtube-claude",
           category: "ai",
-          title: "YouTube-канал: история и экономика",
-          subtitle: "Контент-пайплайн на Claude Code для зарубежной аудитории",
+          accent: "violet",
+          title: "YouTube-канал: History & Economics",
+          subtitle: "Полный продакшен-пайплайн на Claude Code для зарубежной аудитории",
           summary:
-            "Запустил англоязычный YouTube-канал с длинными видео об истории и экономике. Весь цикл производства — от ресёрча и сценариев до автоматизации подготовки материалов — построен с помощью Claude Code.",
+            "Запустил англоязычный канал с длинными аналитическими видео об истории и экономике. Весь цикл — от глубокого ресёрча и сценариев до автоматизации сборки материалов — выстроен через Claude Code.",
           details: [
-            "Опубликовано 3 длинных видео (long-form) для международной аудитории.",
-            "Claude Code использовался на каждом этапе: исследование темы, структурирование сценариев, сбор фактуры и автоматизация рутинных шагов.",
-            "Показывает умение применять AI-инструменты не только для написания кода, но и для создания законченного медиапродукта.",
+            "Выпущено 3 полноценных long-form ролика на английском языке для глобальной аудитории.",
+            "Claude Code задействован на всех этапах: сбор фактуры, структура нарратива, проверка данных и автоматизация рутины.",
+            "Доказывает умение превращать AI-инструменты в законченный продукт, ориентированный на международный рынок.",
           ],
-          tags: ["Claude Code", "Content Pipeline", "English", "Long-form"],
+          tags: ["Claude Code", "Content Engineering", "Global Audience", "Long-form"],
           metric: "3 long-form видео",
           link: {
-            label: "Открыть YouTube-канал",
+            label: "YouTube-канал",
             url: LINKS.youtube,
           },
         },
         {
           id: "blast-radius",
           category: "hackathon",
-          title: "Blast Radius — отбор тестов по git-диффу",
+          accent: "teal",
+          title: "Blast Radius — CI Test Sharding",
           subtitle: "Buildathon Ohio · Track 2",
           summary:
-            "Инженерная задача по оптимизации CI: по унифицированному git-диффу для репозитория sqlglot нужно выбрать минимальный набор тестов и распределить их по 8 воркерам без пропуска падений.",
+            "Оптимизация прогона тестов по git-диффам для sqlglot: выбор минимального подмножества тестов и балансировка нагрузки по 8 параллельным воркерам без пропуска падений.",
           details: [
-            "Входные данные: патчи коммитов (`/data/commits/<id>.patch`) и время выполнения каждого теста (`/data/tests.json`).",
-            "Ограничения скоринга: штраф за время самого загруженного воркера, +2с за каждый дополнительный воркер и +300с за пропущенный падающий тест.",
-            "Упаковано в Docker-контейнер на Python с воспроизводимым форматом вывода JSON.",
+            "Анализ патчей коммитов (`/data/commits/<id>.patch`) и исторических таймингов (`/data/tests.json`).",
+            "Целевая функция: минимизировать время самого загруженного воркера (+2с за воркер, +300с штраф за пропущенный упавший тест).",
+            "Упаковано в воспроизводимый Docker-образ на Python со строгим JSON-выводом.",
           ],
-          tags: ["Python", "Docker", "Git Diff", "Optimization"],
+          tags: ["Python", "Docker", "Git Diff", "CI Optimization"],
           metric: "До 8 воркеров",
           link: {
-            label: "Репозиторий на GitHub",
+            label: "GitHub репо",
             url: LINKS.blastRadius,
           },
         },
         {
           id: "mech-royale",
           category: "hackathon",
+          accent: "teal",
           title: "Mech-Royale-Bot",
-          subtitle: "Buildathon Ohio · Track 1 (команда anti-67)",
+          subtitle: "Buildathon Ohio · Track 1 (Team anti-67)",
           summary:
-            "Автономный игровой бот на Python для соревновательной арены. Реализована модульная архитектура для навигации по карте, экономики апгрейдов и манёвров в бою.",
+            "Автономный соревновательный бот на Python с модульной навигацией по рельефу, экономикой апгрейдов и тактическим маневрированием.",
           details: [
-            "Разделение логики на модули: `arena_map.py` (маршрутизация по рельефу), `economy.py` (сбор улучшений и удержание колец снабжения), `mobility.py` (перемещение в столкновениях).",
-            "Результат официальной проверки: 5.06 балла в среднем за 48 тестовых матчей (коммит `495ba6e`).",
-            "Воспроизводимая сборка и запуск через Dockerfile и официальный check-скрипт.",
+            "Чистое разделение модулей: `arena_map.py` (маршруты), `economy.py` (апгрейды и зоны снабжения), `mobility.py` (движение в бою).",
+            "На официальной проверке набрал 5.06 балла в среднем за 48 матчей (коммит `495ba6e`).",
+            "Контейнеризация в Linux Docker и верификация через официальный проверочный стенд.",
           ],
-          tags: ["Python", "Docker", "Game AI", "Algorithms"],
+          tags: ["Python", "Docker", "Game AI", "Pathfinding"],
           metric: "5.06 / 48 матчей",
           link: {
-            label: "Репозиторий на GitHub",
+            label: "GitHub репо",
             url: LINKS.mechRoyale,
           },
         },
         {
           id: "study-os",
           category: "ai",
+          accent: "violet",
           title: "StudyOS",
-          subtitle: "Личный AI-прототип рабочего пространства для студентов",
+          subtitle: "AI-прототип единого пространства для студентов",
           summary:
-            "Экспериментальная платформа для учёбы, собранная с помощью AI-агентов: календарь, трекер предметов, AI-тьютор, генератор квизов и эксперимент с локальной моделью ИИ.",
+            "Экспериментальное веб-приложение, собранное в связке с AI-агентами: расписание, предметы, автогенерация квизов и встроенный локальный AI-тьютор.",
           details: [
-            "Собрал прототип, чтобы проверить скорость разработки full-stack интерфейса в связке с AI-инструментами.",
-            "Объединил учебный календарь, генерацию тестов по конспектам и чат-тьютора на базе локального ИИ.",
-            "Проект сейчас на паузе: стал отличной песочницей для понимания архитектуры веб-приложений и ограничений локальных моделей.",
+            "Быстрый full-stack прототип для проверки скорости разработки сложных интерфейсов с ИИ.",
+            "Связка календаря, карточек дисциплин, генератора проверочных тестов и локальной LLM.",
+            "Честный статус — на паузе: проект дал практический опыт компоновки фич и работы с локальными моделями.",
           ],
-          tags: ["AI Prototyping", "Local LLM", "Quizzes", "Web App"],
+          tags: ["AI Prototyping", "Local LLM", "Quiz Engine", "Web UI"],
           status: "Прототип · на паузе",
         },
         {
           id: "spendwise",
           category: "university",
-          title: "SpendWise — учёт личных расходов",
-          subtitle: "Учебный проект AITU · SQL, безопасность и аналитика",
+          accent: "orange",
+          title: "SpendWise — Expense Analytics DB",
+          subtitle: "AITU · Реляционная БД, RBAC и аналитика",
           summary:
-            "Реляционная база данных и аналитический отчёт по личным расходам (60 транзакций на 790 910 ₸): ER-диаграмма, ограничения целостности, SQL-запросы, модель угроз и сводный анализ в Excel.",
+            "Система учёта и анализа расходов (60 транзакций на 790 910 ₸): нормализованная схема БД, SQL-запросы, модель угроз CIA и аналитический отчёт с PivotTable.",
           details: [
-            "Спроектированы 3 связанные таблицы (`users`, `categories`, `expenses`) с PK/FK/UK, валидацией сумм `DECIMAL(12,2)` и защитой от удаления связанных записей.",
-            "Написаны запросы фильтрации и `JOIN`, классификация данных (Internal/Confidential/Public), матрица ролей RBAC и разбор угроз по CIA.",
-            "В Excel выполнены расчёты (`COUNTA`, `COUNTIF`, `AVERAGE`, `MAX`, `MIN`, `IF`, `SUM`), PivotTable и визуализация структуры трат.",
+            "3 связанные таблицы (`users`, `categories`, `expenses`) с PK/FK/UK, типами `DECIMAL(12,2)` и контролем ссылочной целостности.",
+            "Реализованы фильтрация и `JOIN`-запросы, классификация чувствительности полей и ролевая матрица доступа RBAC.",
+            "Сводная аналитика в Excel (`COUNTA`, `COUNTIF`, `AVERAGE`, `MAX`, `MIN`, `IF`, `SUM`) и диаграмма структуры трат.",
           ],
-          tags: ["SQL", "ER Diagram", "RBAC", "Excel PivotTable"],
-          metric: "60 транзакций · 3NF",
+          tags: ["SQL", "ER Modeling", "RBAC", "Data Analysis"],
+          metric: "60 записей · 3NF",
         },
         {
           id: "quickbite",
           category: "university",
-          title: "QuickBite — защищённая БД доставки еды",
-          subtitle: "Учебный проект AITU · Архитектура БД и кибербезопасность",
+          accent: "orange",
+          title: "QuickBite — Secure Delivery DB",
+          subtitle: "AITU · Архитектура БД и OWASP / NIST Security",
           summary:
-            "Проектирование защищённой реляционной базы данных из 6 сущностей для сервиса доставки еды с разграничением прав для 4 ролей и планом защиты по рекомендациям OWASP и NIST.",
+            "Проектирование защищённой БД из 6 таблиц для платформы доставки еды с матрицей прав на 4 роли и планом защиты по стандартам OWASP и NIST CSF 2.0.",
           details: [
-            "6 сущностей: `Customers`, `Restaurants`, `MenuItems`, `Orders`, `OrderItems` (связующая таблица) и `Deliveries`.",
-            "Подготовлены и разобраны SQL-запросы (`INSERT`, `SELECT`, `WHERE`, тройной `JOIN`, `UPDATE`) с ожидаемыми результатами.",
-            "Проведена оценка рисков (SQL Injection, утечка PII, слабые пароли, ransomware) и составлен Security Plan (параметризованные запросы, bcrypt, TLS/AES-256, MFA, бэкапы).",
+            "6 сущностей: `Customers`, `Restaurants`, `MenuItems`, `Orders`, связующая `OrderItems` и `Deliveries`.",
+            "Проработаны операции `INSERT`, `SELECT`, `WHERE`, многотабличный `JOIN` и `UPDATE`.",
+            "Оценка рисков (SQLi, утечка PII, ransomware) и меры защиты: параметризованные запросы, bcrypt, TLS/AES-256, MFA и оффлайн-бэкапы.",
           ],
-          tags: ["MySQL", "Database Design", "OWASP / NIST", "Security"],
+          tags: ["MySQL", "Schema Design", "OWASP / NIST", "Cybersecurity"],
           metric: "6 таблиц · 4 роли",
         },
       ],
     },
     aiWorkflow: {
-      eyebrow: "03 · Как я работаю с AI",
-      title: "AI как ускоритель инженерии, а не чёрный ящик",
+      eyebrow: "03 // Работа с AI",
+      title: "AI как инженерный ускоритель, а не замена головы",
       subtitle:
-        "Использую Claude Code, Codex и Antigravity каждый день. Мой фокус — превращать идею в проверенный результат, понимая, что происходит под капотом.",
-      note: "Эта страница тоже собрана на стеке вакансии (Next.js + TypeScript + Tailwind CSS) с поддержкой 3 языков — как отсылка к мультиязычным продуктам SkyWhisper и MonoLotus.",
+        "Каждый день работаю в связке с Claude Code, Codex и Antigravity — от декомпозиции задачи до проверки диффов и релиза.",
+      note: "Этот сайт собран специально для мини-задания на стеке команды (Next.js + TypeScript + Tailwind CSS) с мгновенным переключением RU / EN / KZ — в духе мультиязычных продуктов SkyWhisper и MonoLotus.",
       steps: [
         {
           number: "01",
-          title: "Разбор задачи",
+          title: "Декомпозиция",
           description:
-            "Сначала формулирую цель, ограничения и структуру данных — чтобы AI помогал решать правильную проблему, а не генерировал лишний код.",
-          toolTag: "Спецификация",
+            "Сначала фиксирую цель, структуру данных и ограничения — чтобы AI решал точную задачу без лишнего шума.",
+          toolTag: "Spec First",
+          accent: "orange",
         },
         {
           number: "02",
           title: "Быстрый прототип",
           description:
-            "Собираю первую рабочую версию с помощью Claude Code, Codex или Antigravity и проверяю гипотезу на реальных данных.",
-          toolTag: "Claude Code / Codex",
+            "Поднимаю рабочую версию через Claude Code, Codex или Antigravity и сразу проверяю на реальных сценариях.",
+          toolTag: "Claude Code",
+          accent: "violet",
         },
         {
           number: "03",
-          title: "Чтение и проверка кода",
+          title: "Ревью и отладка",
           description:
-            "Просматриваю диффы, прогоняю сборки, Docker-проверки и граничные случаи, чтобы код был чистым и понятным команде.",
-          toolTag: "Git / Debug",
+            "Читаю сгенерированный код, проверяю типы, сборку, Docker и граничные кейсы перед коммитом.",
+          toolTag: "Git & Build",
+          accent: "teal",
         },
         {
           number: "04",
-          title: "Автоматизация за пределами кода",
+          title: "Агентные пайплайны",
           description:
-            "Применяю агентный подход шире: от анализа данных до полного пайплайна англоязычного YouTube-канала.",
-          toolTag: "AI Workflows",
+            "Масштабирую подход за пределы кода — от аналитики данных до полного цикла YouTube-продакшена.",
+          toolTag: "Automation",
+          accent: "orange",
         },
       ],
     },
     interests: {
-      eyebrow: "04 · Интересы",
-      title: "Что меня драйвит вне учёбы",
+      eyebrow: "Интересы",
+      title: "Что драйвит вне кода",
       items: [
         {
-          title: "Искусственный интеллект",
+          title: "AI и агентные системы",
           description:
-            "Слежу за тем, как AI-агенты меняют разработку продуктов и позволяют маленьким командам делать вещи, на которые раньше уходили месяцы.",
+            "Исследую, как новые AI-инструменты дают небольшим продуктовым командам скорость целого отдела.",
+          accent: "violet",
         },
         {
           title: "Контент-мейкинг",
           description:
-            "Нравится придумывать подачу, структуру и визуальный ритм для длинных видео — особенно для зарубежной аудитории.",
+            "Увлекаюсь сторителлингом, динамикой монтажа и упаковкой сложных тем для глобальной аудитории.",
+          accent: "orange",
         },
         {
           title: "История и экономика",
           description:
-            "Интересуюсь тем, как устроены рынки, государства и исторические циклы — из этого интереса и вырос мой YouTube-канал.",
+            "Разбираю, как работают рынки, стимулы и исторические переломы — из этого и вырос мой канал.",
+          accent: "teal",
         },
       ],
     },
     learning: {
-      eyebrow: "05 · Чему хочу научиться",
-      title: "Мой план роста на стажировке",
+      eyebrow: "04 // Цели на стажировке",
+      title: "Чему хочу научиться в команде",
       subtitle:
-        "Мне важен реальный продуктовый опыт и наставник. Хочу не просто писать учебные скрипты, а выпускать фичи, которыми пользуются люди по всему миру.",
-      priorityBadge: "Главный фокус",
+        "Ищу реальные продуктовые задачи и сильного наставника, чтобы выпускать фичи в живой продакшен для пользователей по всему миру.",
+      priorityBadge: "Фокус №1",
       items: [
         {
           title: "Вырасти в AI Product Engineer",
           description:
-            "Научиться строить устойчивые AI-workflow для реальных продуктов: быстро проверять идеи, собирать прототипы и доводить их до продакшена.",
-          stack: ["Claude Code", "AI Workflows", "Product Thinking"],
+            "Строить надёжные AI-workflow для реальных продуктов: быстро проверять продуктовые гипотезы, собирать прототипы и доводить фичи до продакшена.",
+          stack: ["Claude Code", "AI Product Engineering", "Rapid Prototyping"],
           priority: true,
         },
         {
-          title: "Продуктовый веб-стек в продакшене",
+          title: "Продакшен на Next.js, Vercel и Firebase",
           description:
-            "Закрепить на реальных задачах разработку на Next.js, деплой на Vercel и работу с данными и авторизацией в Firebase.",
+            "Прокачать разработку клиентских и серверных фич, деплой и работу с БД/авторизацией в живом мультиязычном продукте.",
           stack: ["Next.js", "Vercel", "Firebase"],
         },
         {
-          title: "Платежи и фоновые процессы",
+          title: "Платежи и фоновые джобы",
           description:
-            "Разобраться с тем, как в живых сервисах устроены подписки, вебхуки и асинхронные задачи на Stripe и Trigger.dev.",
+            "На практике освоить биллинг, вебхуки и надёжные фоновые задачи с помощью Stripe и Trigger.dev.",
           stack: ["Stripe", "Trigger.dev", "Webhooks"],
         },
         {
-          title: "Командная культура разработки",
+          title: "Командный Git и Code Review",
           description:
-            "Прокачать ежедневную работу с ветками Git, чистые Pull Request, code review и аккуратное исправление багов в существующей кодовой базе.",
+            "Отточить культуру веток, чистых Pull Request, ревью кода и поиска багов в боевой кодовой базе.",
           stack: ["Git", "Pull Requests", "Code Review"],
         },
       ],
     },
     contact: {
-      eyebrow: "06 · Контакты",
-      title: "Открыт к стажировке и тестовым задачам",
+      eyebrow: "05 // Связь",
+      title: "Готов включиться в задачи SkyWhisper & MonoLotus",
       subtitle:
-        "Готов быстро включиться в задачи команды SkyWhisper и MonoLotus, учиться у наставника и брать ответственность за свои фичи.",
+        "Быстро учусь, внимательно отношусь к деталям и готов брать ответственность за реальные функции с первого дня.",
       telegramCta: "Написать в Telegram (@Al1kaak)",
       copyTelegram: "Скопировать @Al1kaak",
       copied: "Скопировано!",
@@ -408,7 +464,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
       youtubeLabel: "YouTube",
     },
     footer: {
-      builtWith: "Сделано с помощью AI на Next.js + Tailwind CSS",
+      builtWith: "Жалгас Нурдаулет · Next.js + TypeScript + Tailwind CSS",
       location: "Астана · 2026",
     },
   },
@@ -417,274 +473,323 @@ export const CONTENT: Record<Locale, SiteContent> = {
     meta: {
       title: "Zhalgas Nurdaulet — AI Developer Intern",
       description:
-        "Personal page of Zhalgas Nurdaulet for the AI Developer Intern (Claude Code) role at SkyWhisper & MonoLotus.",
+        "Personal portfolio of Zhalgas Nurdaulet for the AI Developer Intern (Claude Code) role at SkyWhisper & MonoLotus.",
     },
     nav: {
-      about: "About",
+      about: "Profile",
       projects: "Projects",
       aiWorkflow: "AI Workflow",
       learning: "Goals",
       contact: "Contact",
     },
     hero: {
-      badge: "Mini-task · SkyWhisper & MonoLotus",
-      greeting: "Hi, I'm",
+      badge: "SkyWhisper & MonoLotus · Mini-task",
+      greeting: "Astana, Kazakhstan · Age 17",
       name: "Zhalgas Nurdaulet",
-      role: "1st-Year Big Data Analysis Student · Building with AI",
-      lead: "I'm 17, based in Astana. I pick up new tools fast and use Claude Code, Codex, and Antigravity on real work — from hackathon challenges and web prototypes to an English-language YouTube channel. I want to ship production features and grow into an AI Product Engineer.",
+      roleHighlight: "AI Developer Intern",
+      roleSuffix: "· Big Data Analysis & AI Workflows",
+      lead: "I pick up new stacks fast and turn ideas into working systems using Claude Code, Codex, and Antigravity — from Python/Docker hackathons to an English-language YouTube channel. Driven to ship live features and grow into an AI Product Engineer.",
       primaryCta: "Message on Telegram",
-      secondaryCta: "Explore Projects",
-      facts: [
-        { label: "University", value: "Astana IT University · Year 1" },
-        { label: "Major", value: "Big Data Analysis · GPA 3.57" },
-        { label: "Location", value: "Astana, Kazakhstan (UTC+5)" },
-        { label: "AI Tools", value: "Claude Code · Codex · Antigravity" },
+      secondaryCta: "View Projects",
+      terminalTitle: "claude-code — session",
+      terminalLines: [
+        {
+          prompt: "whoami",
+          output: "Zhalgas Nurdaulet · Astana IT University (Big Data)",
+          color: "teal",
+        },
+        {
+          prompt: "stack --ai",
+          output: "Claude Code · Codex · Antigravity · Next.js · Python · SQL",
+          color: "violet",
+        },
+        {
+          prompt: "goal --next",
+          output: "Ship production features → Grow into AI Product Engineer",
+          color: "orange",
+        },
+      ],
+      stats: [
+        {
+          label: "University",
+          value: "AITU",
+          sub: "Big Data Analysis · Year 1",
+          accent: "teal",
+        },
+        {
+          label: "Academic",
+          value: "GPA 3.57",
+          sub: "Strong SQL & data foundation",
+          accent: "orange",
+        },
+        {
+          label: "Shipped",
+          value: "6 Projects",
+          sub: "AI pipelines, hackathons & DBs",
+          accent: "violet",
+        },
       ],
     },
     about: {
-      eyebrow: "01 · About & Education",
-      title: "Fast learner driven by hands-on building",
+      eyebrow: "01 // Profile & Stack",
+      title: "Learning fast through code, experiments, and shipping",
       paragraphs: [
-        "I'm a first-year Big Data Analysis student at Astana IT University (group BDA-2602), finishing my first trimester with a 3.57 GPA. I enjoy structured thinking around databases, SQL, algorithms, and clean systems.",
-        "Outside classes, I build with AI coding agents — shipping hackathon entries, prototyping web ideas, and automating media production. Even when a stack is new to me, I read code carefully, learn on the fly, and push tasks to a working outcome.",
+        "I study Big Data Analysis at Astana IT University (Year 1, GPA 3.57). I enjoy structured problem solving — relational schemas, SQL queries, algorithms, and clean architecture.",
+        "Outside lectures, I build constantly with AI coding agents: competing in hackathons, prototyping web apps, and running an automated media pipeline for a global audience. Even in an unfamiliar stack, I read code carefully and push tasks to completion.",
       ],
       educationTitle: "Education",
-      university: "Astana IT University (AITU)",
-      program: "Big Data Analysis, 1st Year",
-      gpaLabel: "1st Trimester GPA",
+      university: "Astana IT University",
+      program: "Big Data Analysis · Year 1",
+      gpaLabel: "GPA",
       gpaValue: "3.57",
-      groupLabel: "Group BDA-2602 · 2026",
-      stackTitle: "Tech Stack & Tools",
+      locationLabel: "Astana · UTC+5",
+      stackTitle: "Technologies & Tools",
       stackGroups: [
         {
-          label: "Core & Engineering",
-          items: ["Python", "SQL", "C++", "Git", "Docker", "REST APIs", "Excel"],
-        },
-        {
-          label: "AI-Assisted Development",
+          label: "AI-Assisted Engineering",
+          accent: "violet",
           items: ["Claude Code", "Codex", "Antigravity"],
         },
         {
-          label: "Web Stack (This Page & Practice)",
+          label: "Languages & Core",
+          accent: "teal",
+          items: ["Python", "SQL", "C++", "Git", "Docker", "REST APIs", "Excel"],
+        },
+        {
+          label: "Web & Production",
+          accent: "orange",
           items: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
         },
       ],
     },
     projects: {
-      eyebrow: "02 · Projects",
-      title: "Things I've built and shipped",
+      eyebrow: "02 // Projects",
+      title: "What I've built and launched",
       subtitle:
-        "A mix of AI-powered pipelines, a two-track hackathon debut, prototypes, and university database systems. Click any card to inspect the details.",
+        "Hands-on work spanning an end-to-end Claude Code media channel, two Buildathon Ohio tracks, an AI student prototype, and secure database systems.",
       filters: {
-        all: "All (6)",
+        all: "All · 6",
         ai: "AI & Content",
         hackathon: "Hackathons",
-        university: "University & Data",
+        university: "Data & DB",
       },
-      expandLabel: "Details",
-      collapseLabel: "Hide",
+      expandLabel: "Technical breakdown",
+      collapseLabel: "Collapse",
       items: [
         {
           id: "youtube-claude",
           category: "ai",
+          accent: "violet",
           title: "History & Economics YouTube Channel",
-          subtitle: "End-to-end Claude Code pipeline for a global audience",
+          subtitle: "End-to-end Claude Code production pipeline for a global audience",
           summary:
-            "Launched an English-language YouTube channel publishing long-form videos on history and economics. Built the entire workflow — research, scripting, data gathering, and production automation — using Claude Code.",
+            "Created an English-language YouTube channel featuring long-form essays on history and economics. Powered every stage — deep research, script structuring, fact synthesis, and workflow automation — with Claude Code.",
           details: [
-            "Published 3 long-form videos tailored for an international audience.",
-            "Used Claude Code across every stage: topic research, narrative structuring, fact organization, and repetitive production tasks.",
-            "Demonstrates applying AI coding agents beyond software to ship a complete, audience-facing product.",
+            "Published 3 long-form videos aimed at international viewers.",
+            "Used Claude Code across topic research, narrative outlining, data organization, and production scripting.",
+            "Shows practical leverage with AI tools to deliver a finished, audience-facing product.",
           ],
-          tags: ["Claude Code", "Content Pipeline", "Global Audience", "Long-form"],
+          tags: ["Claude Code", "Content Engineering", "Global Audience", "Long-form"],
           metric: "3 long-form videos",
           link: {
-            label: "Open YouTube Channel",
+            label: "YouTube Channel",
             url: LINKS.youtube,
           },
         },
         {
           id: "blast-radius",
           category: "hackathon",
-          title: "Blast Radius — Diff-Based Test Selection",
+          accent: "teal",
+          title: "Blast Radius — CI Test Sharding",
           subtitle: "Buildathon Ohio · Track 2",
           summary:
-            "CI optimization challenge: given unified git diffs against sqlglot, select the minimal subset of tests to run and shard them across up to 8 parallel workers without missing failures.",
+            "Diff-driven CI optimization for sqlglot: select the minimal subset of tests per git patch and balance execution across up to 8 parallel workers without missing failures.",
           details: [
-            "Processes per-commit patches (`/data/commits/<id>.patch`) alongside historical test runtimes (`/data/tests.json`).",
-            "Scoring balances the slowest worker's runtime, +2s overhead per worker, and a +300s penalty for any missed failing test.",
-            "Packaged in Python + Docker with deterministic JSON-lines output.",
+            "Parses unified git diffs (`/data/commits/<id>.patch`) and historical test durations (`/data/tests.json`).",
+            "Optimizes score under strict trade-offs: slowest worker runtime, +2s per worker, and +300s penalty per missed failure.",
+            "Containerized in Python + Docker with deterministic JSON-lines output.",
           ],
-          tags: ["Python", "Docker", "Git Diff", "Optimization"],
+          tags: ["Python", "Docker", "Git Diff", "CI Optimization"],
           metric: "Up to 8 workers",
           link: {
-            label: "View on GitHub",
+            label: "GitHub Repo",
             url: LINKS.blastRadius,
           },
         },
         {
           id: "mech-royale",
           category: "hackathon",
+          accent: "teal",
           title: "Mech-Royale-Bot",
           subtitle: "Buildathon Ohio · Track 1 (Team anti-67)",
           summary:
-            "Autonomous Python battle-royale bot with modular map routing, upgrade economy, and encounter mobility. Competed in Buildathon Ohio.",
+            "Autonomous Python battle-royale bot built with modular terrain pathfinding, upgrade economy, and combat mobility.",
           details: [
-            "Modular architecture: `arena_map.py` (terrain routing), `economy.py` (upgrades & supply rings), and `mobility.py` (combat movement).",
-            "Selected competition entry (`495ba6e`) scored an average of 5.06 across 48 official practice matches.",
-            "Reproducible Linux Docker build verified via the official competition check harness.",
+            "Clean module split: `arena_map.py` (routing), `economy.py` (upgrades & supply rings), and `mobility.py` (encounter movement).",
+            "Scored 5.06 average points across 48 official practice matches (commit `495ba6e`).",
+            "Packaged with a reproducible Linux Dockerfile and verified against the official match runner.",
           ],
-          tags: ["Python", "Docker", "Game AI", "Algorithms"],
+          tags: ["Python", "Docker", "Game AI", "Pathfinding"],
           metric: "5.06 / 48 matches",
           link: {
-            label: "View on GitHub",
+            label: "GitHub Repo",
             url: LINKS.mechRoyale,
           },
         },
         {
           id: "study-os",
           category: "ai",
+          accent: "violet",
           title: "StudyOS",
-          subtitle: "Personal AI-built student workspace prototype",
+          subtitle: "AI-built all-in-one student workspace prototype",
           summary:
-            "Exploratory student platform built with AI tools: academic calendar, subject tracker, AI tutor, quiz generator, and an integrated local AI experiment.",
+            "Exploratory web platform built with AI agents: schedule calendar, course hub, automated quiz generation, and an integrated local AI tutor.",
           details: [
-            "Built to test how quickly an AI-assisted workflow can take a multi-feature student app from concept to working UI.",
-            "Combined course organization, auto-generated practice quizzes, and a local AI study assistant.",
-            "Currently paused — served as a hands-on sandbox for learning full-stack patterns and local model trade-offs.",
+            "Built to explore rapid full-stack UI prototyping with AI coding assistants.",
+            "Combined study planning, practice quiz generation, and local LLM tutoring in one interface.",
+            "Currently paused — served as a practical sandbox for web architecture and local model trade-offs.",
           ],
-          tags: ["AI Prototyping", "Local LLM", "Quizzes", "Web App"],
+          tags: ["AI Prototyping", "Local LLM", "Quiz Engine", "Web UI"],
           status: "Prototype · paused",
         },
         {
           id: "spendwise",
           category: "university",
-          title: "SpendWise — Personal Expense Tracking",
-          subtitle: "AITU Coursework · Relational DB, Security & Excel Analytics",
+          accent: "orange",
+          title: "SpendWise — Expense Analytics DB",
+          subtitle: "AITU · Relational Schema, RBAC & Analytics",
           summary:
-            "Relational database and Excel analysis for personal expense tracking (60 transactions totaling 790,910 KZT): ER diagram, constraints, SQL queries, threat model, and PivotTable reporting.",
+            "Expense tracking database and analytical study (60 transactions totaling 790,910 KZT): normalized ER schema, SQL queries, CIA threat model, and PivotTable reporting.",
           details: [
-            "3-table schema (`users`, `categories`, `expenses`) with PK/FK/UK constraints, `DECIMAL(12,2)` monetary precision, and referential protection.",
-            "Implemented filtered and `JOIN` queries, data classification, RBAC role matrix, and CIA security threat mitigation.",
-            "Built Excel summary formulas (`COUNTA`, `COUNTIF`, `AVERAGE`, `MAX`, `MIN`, `IF`, `SUM`), PivotTable, and category breakdown chart.",
+            "3-table relational schema (`users`, `categories`, `expenses`) enforcing PK/FK/UK rules and `DECIMAL(12,2)` precision.",
+            "Authored filtered and `JOIN` queries, field sensitivity classification, and an RBAC role matrix.",
+            "Built Excel aggregations (`COUNTA`, `COUNTIF`, `AVERAGE`, `MAX`, `MIN`, `IF`, `SUM`) and category visualizations.",
           ],
-          tags: ["SQL", "ER Diagram", "RBAC", "Excel PivotTable"],
+          tags: ["SQL", "ER Modeling", "RBAC", "Data Analysis"],
           metric: "60 records · 3NF",
         },
         {
           id: "quickbite",
           category: "university",
-          title: "QuickBite — Secure Food Delivery DB",
-          subtitle: "AITU Coursework · Database Architecture & Cybersecurity",
+          accent: "orange",
+          title: "QuickBite — Secure Delivery DB",
+          subtitle: "AITU · Database Architecture & OWASP / NIST Security",
           summary:
-            "Designed a 6-entity relational database for a food delivery platform with a 4-role access matrix and a cybersecurity plan referencing OWASP and NIST CSF 2.0.",
+            "6-entity relational database for a food delivery platform featuring a 4-role access matrix and a cybersecurity plan aligned with OWASP and NIST CSF 2.0.",
           details: [
-            "6 entities: `Customers`, `Restaurants`, `MenuItems`, `Orders`, `OrderItems` junction table, and `Deliveries`.",
-            "Documented core SQL operations (`INSERT`, `SELECT`, `WHERE`, multi-table `JOIN`, `UPDATE`) with expected result sets.",
-            "Completed risk assessment (SQLi, PII leakage, weak passwords, ransomware) and mitigation plan (parameterized queries, bcrypt, TLS/AES-256, MFA, offline backups).",
+            "6 normalized tables: `Customers`, `Restaurants`, `MenuItems`, `Orders`, `OrderItems`, and `Deliveries`.",
+            "Documented `INSERT`, `SELECT`, `WHERE`, multi-table `JOIN`, and `UPDATE` queries with verified outputs.",
+            "Assessed threats (SQLi, PII exposure, ransomware) and defined controls (parameterized queries, bcrypt, TLS/AES-256, MFA, offline backups).",
           ],
-          tags: ["MySQL", "Database Design", "OWASP / NIST", "Security"],
+          tags: ["MySQL", "Schema Design", "OWASP / NIST", "Cybersecurity"],
           metric: "6 tables · 4 roles",
         },
       ],
     },
     aiWorkflow: {
-      eyebrow: "03 · How I Work with AI",
-      title: "AI as an engineering multiplier, not a black box",
+      eyebrow: "03 // AI Workflow",
+      title: "AI as an engineering multiplier, never a blind crutch",
       subtitle:
-        "I use Claude Code, Codex, and Antigravity daily to move from raw ideas to verified outcomes while understanding the underlying code.",
-      note: "This page is built with the team's own stack (Next.js + TypeScript + Tailwind CSS) and supports 3 languages — a nod to SkyWhisper & MonoLotus shipping products in 20+ languages.",
+        "I work daily with Claude Code, Codex, and Antigravity — pairing fast generation with careful code reading and verification.",
+      note: "This portfolio was built on the team's stack (Next.js + TypeScript + Tailwind CSS) with instant RU / EN / KZ switching — reflecting SkyWhisper & MonoLotus serving users across 20+ languages.",
       steps: [
         {
           number: "01",
-          title: "Frame the problem",
+          title: "Decompose",
           description:
-            "Clarify requirements, data structures, and edge cases first so AI accelerates the right solution instead of generating noise.",
+            "Define goals, schemas, and constraints upfront so AI solves the exact problem cleanly.",
           toolTag: "Spec First",
+          accent: "orange",
         },
         {
           number: "02",
-          title: "Prototype rapidly",
+          title: "Prototype Fast",
           description:
-            "Spin up a working version with Claude Code, Codex, or Antigravity and test ideas against real inputs.",
-          toolTag: "Claude Code / Codex",
+            "Build a working slice with Claude Code, Codex, or Antigravity and test against real inputs.",
+          toolTag: "Claude Code",
+          accent: "violet",
         },
         {
           number: "03",
-          title: "Read & verify",
+          title: "Verify & Debug",
           description:
-            "Inspect diffs, run builds, Docker checks, and edge-case tests so every change stays clean and reviewable.",
-          toolTag: "Git / Debug",
+            "Read diffs line by line, run type/build/Docker checks, and handle edge cases before committing.",
+          toolTag: "Git & Build",
+          accent: "teal",
         },
         {
           number: "04",
-          title: "Automate beyond code",
+          title: "Agentic Pipelines",
           description:
-            "Apply agentic workflows to broader creative and analytical tasks — like running an international YouTube channel.",
-          toolTag: "AI Workflows",
+            "Extend AI workflows beyond code into research, data synthesis, and global media production.",
+          toolTag: "Automation",
+          accent: "orange",
         },
       ],
     },
     interests: {
-      eyebrow: "04 · Interests",
-      title: "What keeps me curious outside class",
+      eyebrow: "Interests",
+      title: "What fuels my curiosity",
       items: [
         {
-          title: "Artificial Intelligence",
+          title: "AI & Agentic Systems",
           description:
-            "Fascinated by how coding agents reshape software development and give small product teams extraordinary leverage.",
+            "Exploring how modern coding agents let small teams build and iterate at 10x speed.",
+          accent: "violet",
         },
         {
           title: "Content Making",
           description:
-            "Enjoy crafting structure, pacing, and visual storytelling for long-form videos aimed at a global audience.",
+            "Crafting narrative pacing, visual structure, and engaging long-form videos for international viewers.",
+          accent: "orange",
         },
         {
           title: "History & Economics",
           description:
-            "Love exploring how markets, incentives, and historical systems evolve — the exact spark behind my YouTube channel.",
+            "Studying how markets, incentives, and historical turning points shape the modern world.",
+          accent: "teal",
         },
       ],
     },
     learning: {
-      eyebrow: "05 · What I Want to Learn",
-      title: "My growth roadmap for this internship",
+      eyebrow: "04 // Internship Goals",
+      title: "What I want to master with the team",
       subtitle:
-        "I want real product experience with a mentor — shipping features used by people worldwide rather than stopping at classroom exercises.",
-      priorityBadge: "Top Priority",
+        "Looking for real ownership and mentorship — shipping production features used by people around the world.",
+      priorityBadge: "#1 Priority",
       items: [
         {
           title: "Grow into an AI Product Engineer",
           description:
-            "Build repeatable AI-assisted workflows to explore ideas, prototype quickly, and ship reliable user-facing features.",
-          stack: ["Claude Code", "AI Workflows", "Product Thinking"],
+            "Build high-leverage AI workflows to test product ideas rapidly, prototype cleanly, and ship dependable features to production.",
+          stack: ["Claude Code", "AI Product Engineering", "Rapid Prototyping"],
           priority: true,
         },
         {
-          title: "Production Web Stack",
+          title: "Next.js, Vercel & Firebase in Production",
           description:
-            "Deepen real-world experience with Next.js, Vercel deployments, and Firebase in a live multilingual product.",
+            "Gain hands-on experience shipping frontend/backend features, deployments, and data flows in a live multilingual app.",
           stack: ["Next.js", "Vercel", "Firebase"],
         },
         {
-          title: "Payments & Background Jobs",
+          title: "Payments & Async Workflows",
           description:
-            "Learn how real SaaS products handle subscriptions, webhooks, and scheduled/async tasks with Stripe and Trigger.dev.",
+            "Work directly with real-world billing, webhooks, and background job orchestration on Stripe and Trigger.dev.",
           stack: ["Stripe", "Trigger.dev", "Webhooks"],
         },
         {
-          title: "Team Engineering Workflow",
+          title: "Team Git & Code Review Culture",
           description:
-            "Sharpen daily Git branching, crisp Pull Requests, code review habits, and debugging inside a production codebase.",
+            "Sharpen branching discipline, clean Pull Requests, code reviews, and bug hunting in a shared codebase.",
           stack: ["Git", "Pull Requests", "Code Review"],
         },
       ],
     },
     contact: {
-      eyebrow: "06 · Contact",
-      title: "Ready for the internship & hands-on tasks",
+      eyebrow: "05 // Contact",
+      title: "Ready to build with SkyWhisper & MonoLotus",
       subtitle:
-        "Excited to contribute to SkyWhisper & MonoLotus, learn fast from a mentor, and take ownership of real features.",
+        "Curious, self-directed, and ready to learn fast from a mentor while shipping real product value.",
       telegramCta: "Message on Telegram (@Al1kaak)",
       copyTelegram: "Copy @Al1kaak",
       copied: "Copied!",
@@ -692,7 +797,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
       youtubeLabel: "YouTube",
     },
     footer: {
-      builtWith: "Built with AI using Next.js + Tailwind CSS",
+      builtWith: "Zhalgas Nurdaulet · Next.js + TypeScript + Tailwind CSS",
       location: "Astana · 2026",
     },
   },
@@ -704,271 +809,320 @@ export const CONTENT: Record<Locale, SiteContent> = {
         "SkyWhisper & MonoLotus командасындағы AI-әзірлеуші тағылымдамасына арналған Жалғас Нұрдәулеттің жеке парақшасы.",
     },
     nav: {
-      about: "Мен туралы",
+      about: "Профиль",
       projects: "Жобалар",
-      aiWorkflow: "AI-жұмыс",
+      aiWorkflow: "AI-тәсіл",
       learning: "Мақсаттар",
       contact: "Байланыс",
     },
     hero: {
-      badge: "Шағын тапсырма · SkyWhisper & MonoLotus",
-      greeting: "Сәлем, мен",
+      badge: "SkyWhisper & MonoLotus · Mini-task",
+      greeting: "Астана, Қазақстан · 17 жас",
       name: "Жалғас Нұрдәулет",
-      role: "Big Data Analysis 1-курс студенті · AI арқылы өнім жасаймын",
-      lead: "Жасым 17-де, Астанаданмын. Жаңа технологияларды тез меңгеремін, Claude Code, Codex және Antigravity құралдарын нақты жобаларда қолданамын — хакатондар мен прототиптерден бастап шетелдік YouTube-арнаға дейін. Нақты өнімдер жасап, AI Product Engineer деңгейіне өскім келеді.",
+      roleHighlight: "AI-әзірлеуші (Тағылымдама)",
+      roleSuffix: "· Big Data Analysis & AI Workflows",
+      lead: "Жаңа технологияларды тез меңгеріп, Claude Code, Codex және Antigravity көмегімен идеяларды нақты жүйеге айналдырамын — Python/Docker хакатондарынан бастап шетелдік YouTube-арнаға дейін. Нақты өнім жасап, AI Product Engineer деңгейіне өскім келеді.",
       primaryCta: "Telegram-ға жазу",
       secondaryCta: "Жобаларды көру",
-      facts: [
-        { label: "Университет", value: "Astana IT University · 1-курс" },
-        { label: "Мамандық", value: "Big Data Analysis · GPA 3.57" },
-        { label: "Қала", value: "Астана, Қазақстан (UTC+5)" },
-        { label: "AI-құралдар", value: "Claude Code · Codex · Antigravity" },
+      terminalTitle: "claude-code — session",
+      terminalLines: [
+        {
+          prompt: "whoami",
+          output: "Zhalgas Nurdaulet · Astana IT University (Big Data)",
+          color: "teal",
+        },
+        {
+          prompt: "stack --ai",
+          output: "Claude Code · Codex · Antigravity · Next.js · Python · SQL",
+          color: "violet",
+        },
+        {
+          prompt: "goal --next",
+          output: "Ship production features → Grow into AI Product Engineer",
+          color: "orange",
+        },
+      ],
+      stats: [
+        {
+          label: "Университет",
+          value: "AITU",
+          sub: "Big Data Analysis · 1-курс",
+          accent: "teal",
+        },
+        {
+          label: "Үлгерім",
+          value: "GPA 3.57",
+          sub: "SQL және деректер негізі",
+          accent: "orange",
+        },
+        {
+          label: "Тәжірибе",
+          value: "6 жоба",
+          sub: "AI, хакатон және ДҚ жүйелері",
+          accent: "violet",
+        },
       ],
     },
     about: {
-      eyebrow: "01 · Мен туралы және білім",
-      title: "Тәжірибе мен нақты міндеттер арқылы тез үйренемін",
+      eyebrow: "01 // Профиль және стек",
+      title: "Код, тәжірибе және нақты жобалар арқылы тез үйренемін",
       paragraphs: [
-        "Мен Astana IT University-де «Үлкен деректерді талдау» (Big Data Analysis, BDA-2602 тобы) мамандығының 1-курсында оқимын. Алғашқы триместрді 3.57 GPA-мен аяқтадым — дерекқор құрылымы, SQL және жүйелі логика маған қызық.",
-        "Оқумен қатар AI-құралдарды белсенді қолданамын: прототиптер құрастырамын, хакатондарға қатысамын және контент өндірісін автоматтандырамын. Жаңа стек болса да, кодты тез оқып, нәтижеге жеткізе аламын.",
+        "Astana IT University-де «Big Data Analysis» мамандығының 1-курсында оқимын (GPA 3.57). Реляциялық дерекқорлар, SQL, алгоритмдер және жүйелі логика маған қызық.",
+        "Сабақтан тыс уақытта AI-агенттермен үздіксіз жобалар жасаймын: хакатондарға қатысамын, веб-прототиптер жинаймын және халықаралық аудиторияға арналған медиа өндірісін автоматтандырамын.",
       ],
       educationTitle: "Білім",
-      university: "Astana IT University (AITU)",
-      program: "Big Data Analysis, 1-курс",
-      gpaLabel: "1-триместр GPA",
+      university: "Astana IT University",
+      program: "Big Data Analysis · 1-курс",
+      gpaLabel: "GPA",
       gpaValue: "3.57",
-      groupLabel: "BDA-2602 тобы · 2026",
-      stackTitle: "Стек және құралдар",
+      locationLabel: "Астана · UTC+5",
+      stackTitle: "Технологиялар мен құралдар",
       stackGroups: [
         {
-          label: "Негізгі технологиялар",
-          items: ["Python", "SQL", "C++", "Git", "Docker", "REST API", "Excel"],
-        },
-        {
           label: "AI-әзірлеу",
+          accent: "violet",
           items: ["Claude Code", "Codex", "Antigravity"],
         },
         {
-          label: "Веб-стек (осы парақша және тәжірибе)",
+          label: "Тілдер мен инженерия",
+          accent: "teal",
+          items: ["Python", "SQL", "C++", "Git", "Docker", "REST API", "Excel"],
+        },
+        {
+          label: "Веб және продакшен",
+          accent: "orange",
           items: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
         },
       ],
     },
     projects: {
-      eyebrow: "02 · Жобалар",
-      title: "Құрастырған және іске қосқан жобаларым",
+      eyebrow: "02 // Жобалар",
+      title: "Құрастырған және іске қосқан жұмыстарым",
       subtitle:
-        "AI-пайплайндар, алғашқы хакатонның екі трегі, прототиптер және оқу жобалары. Толық ақпарат көру үшін карточканы басыңыз.",
+        "Claude Code медиа-пайплайны, Buildathon Ohio хакатонының екі трегі, AI-прототип және қорғалған дерекқор жүйелері.",
       filters: {
-        all: "Барлығы (6)",
+        all: "Барлығы · 6",
         ai: "AI және контент",
         hackathon: "Хакатондар",
-        university: "Оқу және деректер",
+        university: "Дерекқорлар",
       },
-      expandLabel: "Толығырақ",
+      expandLabel: "Техникалық мәлімет",
       collapseLabel: "Жасыру",
       items: [
         {
           id: "youtube-claude",
           category: "ai",
-          title: "YouTube-арна: тарих және экономика",
-          subtitle: "Шетелдік аудиторияға арналған Claude Code пайплайны",
+          accent: "violet",
+          title: "YouTube-арна: History & Economics",
+          subtitle: "Шетелдік аудиторияға арналған толық Claude Code пайплайны",
           summary:
-            "Тарих пен экономика туралы ұзақ видеолар жариялайтын ағылшын тілді YouTube-арна аштым. Зерттеуден бастап сценарий мен өндірісті автоматтандыруға дейін Claude Code арқылы құрылды.",
+            "Тарих пен экономика туралы ұзақ сараптамалық видеолар шығаратын ағылшын тілді арна. Зерттеу мен сценарийден бастап материалдарды автоматтандыруға дейін Claude Code арқылы жасалды.",
           details: [
-            "Халықаралық аудиторияға арналған 3 ұзақ видео (long-form) жарияланды.",
-            "Claude Code әр кезеңде қолданылды: тақырыпты зерттеу, сценарий құрылымы, дерек жинау және қайталанатын процестерді автоматтандыру.",
-            "AI-құралдарды тек код жазуға емес, дайын медиа-өнім жасауға қолдана алатынымды көрсетеді.",
+            "Халықаралық аудиторияға арналған 3 ұзақ (long-form) видео жарияланды.",
+            "Claude Code тақырыпты зерттеу, құрылымдау, дерек жинау және өндіріс қадамдарын автоматтандыруда қолданылды.",
+            "AI құралдарын дайын медиа-өнім жасауға тиімді қолдана алатынымды көрсетеді.",
           ],
-          tags: ["Claude Code", "Content Pipeline", "English", "Long-form"],
+          tags: ["Claude Code", "Content Engineering", "Global Audience", "Long-form"],
           metric: "3 long-form видео",
           link: {
-            label: "YouTube-арнаны ашу",
+            label: "YouTube-арна",
             url: LINKS.youtube,
           },
         },
         {
           id: "blast-radius",
           category: "hackathon",
-          title: "Blast Radius — git-дифф бойынша тест іріктеу",
+          accent: "teal",
+          title: "Blast Radius — CI Test Sharding",
           subtitle: "Buildathon Ohio · Track 2",
           summary:
-            "CI уақытын қысқарту есебі: sqlglot репозиторийінің git-диффі бойынша қажетті тесттерді таңдап, қате жібермей 8 воркерге тиімді бөлу.",
+            "sqlglot үшін git-дифф бойынша тесттерді іріктеу және қате тестті өткізіп алмай 8 параллель воркерге оңтайлы бөлу.",
           details: [
-            "Коммит патчтары (`/data/commits/<id>.patch`) мен тест уақыттары (`/data/tests.json`) өңделеді.",
-            "Бағалау ережесі: ең ұзақ воркер уақыты + әр воркерге 2с + өткізіп алған қате тестке 300с айыппұл.",
-            "Python және Docker контейнерінде нақты JSON форматымен іске асырылды.",
+            "Коммит патчтары (`/data/commits/<id>.patch`) мен тест уақыттарын (`/data/tests.json`) талдау.",
+            "Ең жүктелген воркер уақытын азайту (+2с әр воркерге, өткізіп алған қате тест үшін +300с айыппұл).",
+            "Python және Docker арқылы нақты JSON форматында жиналды.",
           ],
-          tags: ["Python", "Docker", "Git Diff", "Optimization"],
+          tags: ["Python", "Docker", "Git Diff", "CI Optimization"],
           metric: "8 воркерге дейін",
           link: {
-            label: "GitHub-та көру",
+            label: "GitHub репо",
             url: LINKS.blastRadius,
           },
         },
         {
           id: "mech-royale",
           category: "hackathon",
+          accent: "teal",
           title: "Mech-Royale-Bot",
-          subtitle: "Buildathon Ohio · Track 1 (anti-67 командасы)",
+          subtitle: "Buildathon Ohio · Track 1 (Team anti-67)",
           summary:
-            "Жарыс аренасына арналған автономды Python-бот. Картада бағдарлау, экономика және ұрыс қимылдары модульдік түрде жасалған.",
+            "Картада бағдарлау, апгрейд экономикасы және ұрыс маневрлері модульдік түрде жасалған автономды Python-бот.",
           details: [
-            "Модульдер: `arena_map.py` (бағыттау), `economy.py` (жақсартулар мен аймақтарды ұстау), `mobility.py` (маневр жасау).",
-            "Ресми тексерісте 48 сынақ матчында орташа 5.06 ұпай жинады (`495ba6e` коммиті).",
-            "Dockerfile арқылы жиналып, ресми check-скриптпен тексерілді.",
+            "Модульдер: `arena_map.py` (маршруттау), `economy.py` (ресурстар мен аймақтар), `mobility.py` (шайқаста қозғалу).",
+            "48 ресми сынақ матчында орташа 5.06 ұпай жинады (`495ba6e` коммиті).",
+            "Linux Docker контейнерінде жиналып, ресми тексеру жүйесінен өтті.",
           ],
-          tags: ["Python", "Docker", "Game AI", "Algorithms"],
+          tags: ["Python", "Docker", "Game AI", "Pathfinding"],
           metric: "5.06 / 48 матч",
           link: {
-            label: "GitHub-та көру",
+            label: "GitHub репо",
             url: LINKS.mechRoyale,
           },
         },
         {
           id: "study-os",
           category: "ai",
+          accent: "violet",
           title: "StudyOS",
           subtitle: "Студенттерге арналған AI-прототип платформа",
           summary:
-            "AI-агенттермен жасалған оқу платформасының прототипі: күнтізбе, пәндер, AI-тьютор, квиз генераторы және локалды AI интеграциясы.",
+            "AI-агенттермен жасалған оқу кеңістігінің прототипі: кесте, пәндер, квиз генераторы және локалды AI-тьютор.",
           details: [
-            "AI-құралдармен full-stack прототипті жылдам құрастыру тәжірибесі үшін жасалды.",
-            "Оқу күнтізбесі, тест құрастыру және локалды AI-көмекші біріктірілді.",
-            "Қазір кідіртілген — веб-архитектура мен локалды модельдердің мүмкіндіктерін түсінуге көмектесті.",
+            "AI көмегімен күрделі full-stack интерфейсті жылдам жинау тәжірибесі.",
+            "Күнтізбе, тест құрастыру және локалды LLM көмекшісі біріктірілді.",
+            "Қазір кідіртілген — веб-архитектура мен локалды модельдерді іс жүзінде түсінуге мүмкіндік берді.",
           ],
-          tags: ["AI Prototyping", "Local LLM", "Quizzes", "Web App"],
+          tags: ["AI Prototyping", "Local LLM", "Quiz Engine", "Web UI"],
           status: "Прототип · кідіртілген",
         },
         {
           id: "spendwise",
           category: "university",
-          title: "SpendWise — жеке шығындарды есепке алу",
-          subtitle: "AITU оқу жобасы · SQL, қауіпсіздік және Excel талдауы",
+          accent: "orange",
+          title: "SpendWise — Expense Analytics DB",
+          subtitle: "AITU · Реляциялық ДҚ, RBAC және аналитика",
           summary:
-            "Жеке шығындарды бақылауға арналған реляциялық дерекқор және Excel есебі (60 транзакция, 790 910 ₸): ER-диаграмма, SQL-сұраныстар, қауіп талдауы және PivotTable.",
+            "Шығындарды есепке алу дерекқоры және талдау жүйесі (60 транзакция, 790 910 ₸): ER-схема, SQL, CIA қауіп моделі және PivotTable есебі.",
           details: [
-            "PK/FK/UK шектеулері мен `DECIMAL(12,2)` дәлдігі бар 3 кестелі схема (`users`, `categories`, `expenses`).",
-            "Сүзгілеу және `JOIN` сұраныстары, деректерді жіктеу, RBAC рөлдері және CIA қауіптері сипатталды.",
-            "Excel формулалары (`COUNTA`, `COUNTIF`, `AVERAGE`, `MAX`, `MIN`, `IF`, `SUM`) мен PivotTable диаграммасы жасалды.",
+            "PK/FK/UK ережелері мен `DECIMAL(12,2)` дәлдігі бар 3 кестелі схема (`users`, `categories`, `expenses`).",
+            "Сүзгілеу, `JOIN` сұраныстары, деректерді жіктеу және RBAC рөлдік матрицасы.",
+            "Excel аналитикасы (`COUNTA`, `COUNTIF`, `AVERAGE`, `MAX`, `MIN`, `IF`, `SUM`) және диаграммалар.",
           ],
-          tags: ["SQL", "ER Diagram", "RBAC", "Excel PivotTable"],
+          tags: ["SQL", "ER Modeling", "RBAC", "Data Analysis"],
           metric: "60 жазба · 3NF",
         },
         {
           id: "quickbite",
           category: "university",
-          title: "QuickBite — тағам жеткізудің қорғалған ДҚ",
-          subtitle: "AITU оқу жобасы · ДҚ архитектурасы және киберқауіпсіздік",
+          accent: "orange",
+          title: "QuickBite — Secure Delivery DB",
+          subtitle: "AITU · ДҚ архитектурасы және OWASP / NIST Security",
           summary:
-            "Тағам жеткізу сервисіне арналған 6 кестелі реляциялық дерекқор, 4 рөлге арналған қолжетімділік матрицасы және OWASP/NIST негізіндегі қауіпсіздік жоспары.",
+            "Тағам жеткізу платформасына арналған 6 кестелі қорғалған ДҚ, 4 рөлдік матрица және OWASP пен NIST CSF 2.0 негізіндегі қорғау жоспары.",
           details: [
             "6 кесте: `Customers`, `Restaurants`, `MenuItems`, `Orders`, `OrderItems` және `Deliveries`.",
-            "Негізгі SQL-сұраныстар (`INSERT`, `SELECT`, `WHERE`, `JOIN`, `UPDATE`) және күтілетін нәтижелер дайындалды.",
-            "Тәуекелдерді бағалау (SQL Injection, PII, әлсіз құпиясөздер, ransomware) және қорғау шаралары (bcrypt, TLS/AES-256, MFA, бэкап) жасалды.",
+            "`INSERT`, `SELECT`, `WHERE`, көпкестелі `JOIN` және `UPDATE` сұраныстары дайындалды.",
+            "Тәуекелдер (SQLi, PII, ransomware) мен қорғау шаралары: параметрленген сұраныстар, bcrypt, TLS/AES-256, MFA және бэкаптар.",
           ],
-          tags: ["MySQL", "Database Design", "OWASP / NIST", "Security"],
+          tags: ["MySQL", "Schema Design", "OWASP / NIST", "Cybersecurity"],
           metric: "6 кесте · 4 рөл",
         },
       ],
     },
     aiWorkflow: {
-      eyebrow: "03 · AI-мен жұмыс тәсілім",
-      title: "AI — кодты жылдамдататын құрал, қара жәшік емес",
+      eyebrow: "03 // AI-мен жұмыс",
+      title: "AI — ойлауды алмастырмайтын инженерлік үдеткіш",
       subtitle:
-        "Claude Code, Codex және Antigravity құралдарын күн сайын қолданамын. Басты мақсат — идеяны тексерілген, сапалы нәтижеге жеткізу.",
-      note: "Бұл парақша да вакансия стегінде (Next.js + TypeScript + Tailwind CSS) 3 тілде жасалды — SkyWhisper мен MonoLotus-тың көптілді өнімдеріне сәйкес.",
+        "Күн сайын Claude Code, Codex және Antigravity құралдарымен жұмыс істеймін: декомпозициядан бастап кодты тексеруге дейін.",
+      note: "Бұл сайт команда стегінде (Next.js + TypeScript + Tailwind CSS) RU / EN / KZ тілдерімен жасалды — SkyWhisper мен MonoLotus-тың 20+ тілдегі өнімдеріне үндес.",
       steps: [
         {
           number: "01",
-          title: "Міндетті нақтылау",
+          title: "Декомпозиция",
           description:
-            "Алдымен мақсатты, деректер құрылымын және шектеулерді анықтаймын — AI артық код емес, нақты шешім берсін.",
-          toolTag: "Спецификация",
+            "Алдымен мақсат пен дерек құрылымын нақтылап, AI-ға дәл бағыт беремін.",
+          toolTag: "Spec First",
+          accent: "orange",
         },
         {
           number: "02",
           title: "Жылдам прототип",
           description:
-            "Claude Code, Codex немесе Antigravity арқылы алғашқы жұмыс нұсқасын тез жинап, нақты дерекпен тексеремін.",
-          toolTag: "Claude Code / Codex",
+            "Claude Code, Codex немесе Antigravity арқылы жұмыс нұсқасын тез құрастырып тексеремін.",
+          toolTag: "Claude Code",
+          accent: "violet",
         },
         {
           number: "03",
-          title: "Кодты оқу және тексеру",
+          title: "Кодты тексеру",
           description:
-            "Диффтерді қарап, билд, Docker және шеткі жағдайларды тексеремін, код командаға түсінікті болуы үшін.",
-          toolTag: "Git / Debug",
+            "Генерацияланған кодты оқып, типтерді, билд пен Docker-ді коммит алдында тексеремін.",
+          toolTag: "Git & Build",
+          accent: "teal",
         },
         {
           number: "04",
-          title: "Кодтан тыс автоматтандыру",
+          title: "Агенттік пайплайн",
           description:
-            "Агенттік тәсілді кеңірек қолданамын: дерек талдаудан бастап халықаралық YouTube-арна пайплайнына дейін.",
-          toolTag: "AI Workflows",
+            "Тәсілді кодтан тыс дерек талдау мен YouTube медиа өндірісіне дейін кеңейтемін.",
+          toolTag: "Automation",
+          accent: "orange",
         },
       ],
     },
     interests: {
-      eyebrow: "04 · Қызығушылықтар",
-      title: "Оқудан тыс не қызықтырады",
+      eyebrow: "Қызығушылықтар",
+      title: "Мені шабыттандыратын бағыттар",
       items: [
         {
-          title: "Жасанды интеллект",
+          title: "AI және агенттік жүйелер",
           description:
-            "AI-агенттердің өнім жасауды қалай өзгертіп жатқанын бақылап, тәжірибеде қолданғанды ұнатамын.",
+            "Шағын командаларға үлкен жылдамдық беретін жаңа AI құралдарын зерттеу.",
+          accent: "violet",
         },
         {
           title: "Контент-мейкинг",
           description:
-            "Ұзақ видеолардың құрылымын, ырғағын және шетелдік аудиторияға қызықты жеткізу жолдарын зерттеймін.",
+            "Күрделі тақырыптарды шетелдік аудиторияға қызықты сторителлинг арқылы жеткізу.",
+          accent: "orange",
         },
         {
           title: "Тарих және экономика",
           description:
-            "Нарықтар мен тарихи жүйелердің қалай жұмыс істейтіні қызық — YouTube-арнам дәл осыдан басталды.",
+            "Нарықтар мен тарихи өзгерістердің қалай жұмыс істейтінін талдау.",
+          accent: "teal",
         },
       ],
     },
     learning: {
-      eyebrow: "05 · Не үйренгім келеді",
-      title: "Тағылымдамадағы даму жоспарым",
+      eyebrow: "04 // Тағылымдама мақсаттары",
+      title: "Командада не үйренгім келеді",
       subtitle:
-        "Маған тәлімгермен бірге нақты өнім жасау тәжірибесі маңызды — әлемдегі қолданушылар пайдаланатын фичалар шығарғым келеді.",
-      priorityBadge: "Басты басымдық",
+        "Тәлімгермен бірге нақты өнім міндеттерін орындап, әлем қолданушыларына арналған фичаларды продакшенге шығарғым келеді.",
+      priorityBadge: "Басты фокус",
       items: [
         {
           title: "AI Product Engineer болып өсу",
           description:
-            "Нақты өнімдер үшін тұрақты AI-workflow құрып, идеяларды тез тексеріп, продакшенге жеткізуді меңгеру.",
-          stack: ["Claude Code", "AI Workflows", "Product Thinking"],
+            "Нақты өнімдерге арналған сенімді AI-workflow құрып, идеяларды тез тексеру және продакшенге жеткізу.",
+          stack: ["Claude Code", "AI Product Engineering", "Rapid Prototyping"],
           priority: true,
         },
         {
-          title: "Продакшендегі веб-стек",
+          title: "Next.js, Vercel және Firebase продакшенде",
           description:
-            "Көптілді өнімде Next.js, Vercel деплойы және Firebase-пен нақты міндеттерде жұмыс істеу.",
+            "Көптілді тірі өнімде клиенттік/серверлік фичалар жасау, деплой және деректермен жұмыс істеу.",
           stack: ["Next.js", "Vercel", "Firebase"],
         },
         {
-          title: "Төлемдер және фондық процестер",
+          title: "Төлемдер мен фондық процестер",
           description:
-            "Нақты сервистерде Stripe төлемдері, вебхуктар және Trigger.dev фондық тапсырмалары қалай жұмыс істейтінін үйрену.",
+            "Stripe пен Trigger.dev арқылы биллинг, вебхуктар және асинхронды тапсырмаларды меңгеру.",
           stack: ["Stripe", "Trigger.dev", "Webhooks"],
         },
         {
-          title: "Командалық әзірлеу мәдениеті",
+          title: "Командалық Git және Code Review",
           description:
-            "Күнделікті Git тармақтары, таза Pull Request, code review және бар кодтағы қателерді ұқыпты түзетуді шыңдау.",
+            "Git тармақтары, таза Pull Request, код ревью және ортақ базада багтарды түзету мәдениетін шыңдау.",
           stack: ["Git", "Pull Requests", "Code Review"],
         },
       ],
     },
     contact: {
-      eyebrow: "06 · Байланыс",
-      title: "Тағылымдамаға және нақты міндеттерге дайынмын",
+      eyebrow: "05 // Байланыс",
+      title: "SkyWhisper & MonoLotus міндеттеріне қосылуға дайынмын",
       subtitle:
-        "SkyWhisper & MonoLotus командасына тез қосылып, тәлімгерден үйренуге және өз фичаларыма жауапкершілік алуға дайынмын.",
+        "Тез үйренемін, бөлшектерге мұқиятпын және алғашқы күннен нақты фичалар үшін жауапкершілік алуға дайынмын.",
       telegramCta: "Telegram-ға жазу (@Al1kaak)",
       copyTelegram: "@Al1kaak көшіру",
       copied: "Көшірілді!",
@@ -976,7 +1130,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
       youtubeLabel: "YouTube",
     },
     footer: {
-      builtWith: "Next.js + Tailwind CSS арқылы AI көмегімен жасалды",
+      builtWith: "Жалғас Нұрдәулет · Next.js + TypeScript + Tailwind CSS",
       location: "Астана · 2026",
     },
   },
