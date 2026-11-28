@@ -5,7 +5,6 @@ export type ProjectCategory = "all" | "ai" | "hackathon" | "university";
 export interface ProjectItem {
   id: string;
   category: Exclude<ProjectCategory, "all">;
-  accent: "violet" | "teal" | "orange";
   title: string;
   subtitle: string;
   summary: string;
@@ -24,7 +23,6 @@ export interface WorkflowStep {
   title: string;
   description: string;
   toolTag: string;
-  accent: "orange" | "violet" | "teal";
 }
 
 export interface RoadmapItem {
@@ -37,7 +35,6 @@ export interface RoadmapItem {
 export interface InterestItem {
   title: string;
   description: string;
-  accent: "violet" | "orange" | "teal";
 }
 
 export interface SiteContent {
@@ -60,10 +57,16 @@ export interface SiteContent {
     roleSuffix: string;
     lead: string;
     primaryCta: string;
+    youtubeCta: string;
     secondaryCta: string;
-    terminalTitle: string;
-    terminalLines: { prompt: string; output: string; color: "teal" | "orange" | "violet" }[];
-    stats: { label: string; value: string; sub: string; accent: "orange" | "teal" | "violet" }[];
+    youtubeSpotlight: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      metric: string;
+      cta: string;
+    };
+    stats: { label: string; value: string; sub: string }[];
   };
   about: {
     eyebrow: string;
@@ -78,7 +81,6 @@ export interface SiteContent {
     stackTitle: string;
     stackGroups: {
       label: string;
-      accent: "teal" | "violet" | "orange";
       items: string[];
     }[];
   };
@@ -115,8 +117,6 @@ export interface SiteContent {
     title: string;
     subtitle: string;
     telegramCta: string;
-    copyTelegram: string;
-    copied: string;
     githubLabel: string;
     youtubeLabel: string;
   };
@@ -156,49 +156,37 @@ export const CONTENT: Record<Locale, SiteContent> = {
       roleHighlight: "AI-разработчик (Стажёр)",
       roleSuffix: "· Big Data Analysis & AI Workflows",
       lead: "Быстро осваиваю новые технологии и превращаю идеи в работающие системы с помощью Claude Code, Codex и Antigravity — от хакатонов на Python/Docker до англоязычного YouTube-канала. Хочу выпускать живые продукты и вырасти в AI Product Engineer.",
-      primaryCta: "Написать в Telegram",
-      secondaryCta: "Смотреть проекты",
-      terminalTitle: "claude-code — session",
-      terminalLines: [
-        {
-          prompt: "whoami",
-          output: "Zhalgas Nurdaulet · Astana IT University (Big Data)",
-          color: "teal",
-        },
-        {
-          prompt: "stack --ai",
-          output: "Claude Code · Codex · Antigravity · Next.js · Python · SQL",
-          color: "violet",
-        },
-        {
-          prompt: "goal --next",
-          output: "Ship production features → Grow into AI Product Engineer",
-          color: "orange",
-        },
-      ],
+      primaryCta: "Telegram (@Al1kaak)",
+      youtubeCta: "YouTube-канал",
+      secondaryCta: "Проекты",
+      youtubeSpotlight: {
+        eyebrow: "Главный кейс · Claude Code",
+        title: "YouTube-канал об истории и экономике",
+        description:
+          "Англоязычный канал для зарубежной аудитории. Ресёрч, структура сценариев, сбор данных и автоматизация продакшена полностью собраны с помощью Claude Code.",
+        metric: "3 long-form выпуска",
+        cta: "Смотреть канал на YouTube",
+      },
       stats: [
         {
           label: "Университет",
           value: "AITU",
           sub: "Big Data Analysis · 1 курс",
-          accent: "teal",
         },
         {
           label: "Успеваемость",
           value: "GPA 3.57",
-          sub: "Сильная база в SQL и данных",
-          accent: "orange",
+          sub: "База в SQL и данных",
         },
         {
           label: "Портфолио",
-          value: "6 проектов",
-          sub: "AI, хакатон и архитектура БД",
-          accent: "violet",
+          value: "6 работ",
+          sub: "AI, хакатон и БД",
         },
       ],
     },
     about: {
-      eyebrow: "01 // Профиль и стек",
+      eyebrow: "01 · Профиль и стек",
       title: "Учусь через практику, код и реальные запуски",
       paragraphs: [
         "Учусь на 1 курсе Astana IT University по направлению «Анализ больших данных» (GPA 3.57). Люблю системную логику: реляционные базы данных, SQL, алгоритмы и чистую архитектуру.",
@@ -214,23 +202,20 @@ export const CONTENT: Record<Locale, SiteContent> = {
       stackGroups: [
         {
           label: "AI-разработка",
-          accent: "violet",
           items: ["Claude Code", "Codex", "Antigravity"],
         },
         {
           label: "Языки и инженерия",
-          accent: "teal",
           items: ["Python", "SQL", "C++", "Git", "Docker", "REST API", "Excel"],
         },
         {
           label: "Веб и продакшен",
-          accent: "orange",
           items: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
         },
       ],
     },
     projects: {
-      eyebrow: "02 // Проекты",
+      eyebrow: "02 · Проекты",
       title: "Что я уже собирал и запускал",
       subtitle:
         "Реальные работы: медиа-пайплайн на Claude Code, два трека на хакатоне Buildathon Ohio, AI-прототип и проектирование защищённых БД.",
@@ -246,7 +231,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "youtube-claude",
           category: "ai",
-          accent: "violet",
           title: "YouTube-канал: History & Economics",
           subtitle: "Полный продакшен-пайплайн на Claude Code для зарубежной аудитории",
           summary:
@@ -259,14 +243,13 @@ export const CONTENT: Record<Locale, SiteContent> = {
           tags: ["Claude Code", "Content Engineering", "Global Audience", "Long-form"],
           metric: "3 long-form видео",
           link: {
-            label: "YouTube-канал",
+            label: "Открыть YouTube",
             url: LINKS.youtube,
           },
         },
         {
           id: "blast-radius",
           category: "hackathon",
-          accent: "teal",
           title: "Blast Radius — CI Test Sharding",
           subtitle: "Buildathon Ohio · Track 2",
           summary:
@@ -286,7 +269,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "mech-royale",
           category: "hackathon",
-          accent: "teal",
           title: "Mech-Royale-Bot",
           subtitle: "Buildathon Ohio · Track 1 (Team anti-67)",
           summary:
@@ -306,7 +288,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "study-os",
           category: "ai",
-          accent: "violet",
           title: "StudyOS",
           subtitle: "AI-прототип единого пространства для студентов",
           summary:
@@ -322,7 +303,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "spendwise",
           category: "university",
-          accent: "orange",
           title: "SpendWise — Expense Analytics DB",
           subtitle: "AITU · Реляционная БД, RBAC и аналитика",
           summary:
@@ -338,7 +318,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "quickbite",
           category: "university",
-          accent: "orange",
           title: "QuickBite — Secure Delivery DB",
           subtitle: "AITU · Архитектура БД и OWASP / NIST Security",
           summary:
@@ -354,7 +333,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
       ],
     },
     aiWorkflow: {
-      eyebrow: "03 // Работа с AI",
+      eyebrow: "03 · Работа с AI",
       title: "AI как инженерный ускоритель, а не замена головы",
       subtitle:
         "Каждый день работаю в связке с Claude Code, Codex и Antigravity — от декомпозиции задачи до проверки диффов и релиза.",
@@ -366,7 +345,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
           description:
             "Сначала фиксирую цель, структуру данных и ограничения — чтобы AI решал точную задачу без лишнего шума.",
           toolTag: "Spec First",
-          accent: "orange",
         },
         {
           number: "02",
@@ -374,7 +352,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
           description:
             "Поднимаю рабочую версию через Claude Code, Codex или Antigravity и сразу проверяю на реальных сценариях.",
           toolTag: "Claude Code",
-          accent: "violet",
         },
         {
           number: "03",
@@ -382,7 +359,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
           description:
             "Читаю сгенерированный код, проверяю типы, сборку, Docker и граничные кейсы перед коммитом.",
           toolTag: "Git & Build",
-          accent: "teal",
         },
         {
           number: "04",
@@ -390,7 +366,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
           description:
             "Масштабирую подход за пределы кода — от аналитики данных до полного цикла YouTube-продакшена.",
           toolTag: "Automation",
-          accent: "orange",
         },
       ],
     },
@@ -402,24 +377,21 @@ export const CONTENT: Record<Locale, SiteContent> = {
           title: "AI и агентные системы",
           description:
             "Исследую, как новые AI-инструменты дают небольшим продуктовым командам скорость целого отдела.",
-          accent: "violet",
         },
         {
           title: "Контент-мейкинг",
           description:
             "Увлекаюсь сторителлингом, динамикой монтажа и упаковкой сложных тем для глобальной аудитории.",
-          accent: "orange",
         },
         {
           title: "История и экономика",
           description:
             "Разбираю, как работают рынки, стимулы и исторические переломы — из этого и вырос мой канал.",
-          accent: "teal",
         },
       ],
     },
     learning: {
-      eyebrow: "04 // Цели на стажировке",
+      eyebrow: "04 · Цели на стажировке",
       title: "Чему хочу научиться в команде",
       subtitle:
         "Ищу реальные продуктовые задачи и сильного наставника, чтобы выпускать фичи в живой продакшен для пользователей по всему миру.",
@@ -453,15 +425,13 @@ export const CONTENT: Record<Locale, SiteContent> = {
       ],
     },
     contact: {
-      eyebrow: "05 // Связь",
+      eyebrow: "05 · Связь",
       title: "Готов включиться в задачи SkyWhisper & MonoLotus",
       subtitle:
         "Быстро учусь, внимательно отношусь к деталям и готов брать ответственность за реальные функции с первого дня.",
       telegramCta: "Написать в Telegram (@Al1kaak)",
-      copyTelegram: "Скопировать @Al1kaak",
-      copied: "Скопировано!",
       githubLabel: "GitHub",
-      youtubeLabel: "YouTube",
+      youtubeLabel: "YouTube-канал",
     },
     footer: {
       builtWith: "Жалгас Нурдаулет · Next.js + TypeScript + Tailwind CSS",
@@ -489,49 +459,37 @@ export const CONTENT: Record<Locale, SiteContent> = {
       roleHighlight: "AI Developer Intern",
       roleSuffix: "· Big Data Analysis & AI Workflows",
       lead: "I pick up new stacks fast and turn ideas into working systems using Claude Code, Codex, and Antigravity — from Python/Docker hackathons to an English-language YouTube channel. Driven to ship live features and grow into an AI Product Engineer.",
-      primaryCta: "Message on Telegram",
-      secondaryCta: "View Projects",
-      terminalTitle: "claude-code — session",
-      terminalLines: [
-        {
-          prompt: "whoami",
-          output: "Zhalgas Nurdaulet · Astana IT University (Big Data)",
-          color: "teal",
-        },
-        {
-          prompt: "stack --ai",
-          output: "Claude Code · Codex · Antigravity · Next.js · Python · SQL",
-          color: "violet",
-        },
-        {
-          prompt: "goal --next",
-          output: "Ship production features → Grow into AI Product Engineer",
-          color: "orange",
-        },
-      ],
+      primaryCta: "Telegram (@Al1kaak)",
+      youtubeCta: "YouTube Channel",
+      secondaryCta: "Projects",
+      youtubeSpotlight: {
+        eyebrow: "Featured Case · Claude Code",
+        title: "History & Economics YouTube Channel",
+        description:
+          "English-language channel built for an international audience. Research, script architecture, data synthesis, and production automation powered by Claude Code.",
+        metric: "3 long-form videos",
+        cta: "Watch on YouTube",
+      },
       stats: [
         {
           label: "University",
           value: "AITU",
           sub: "Big Data Analysis · Year 1",
-          accent: "teal",
         },
         {
           label: "Academic",
           value: "GPA 3.57",
-          sub: "Strong SQL & data foundation",
-          accent: "orange",
+          sub: "Strong SQL & data core",
         },
         {
           label: "Shipped",
           value: "6 Projects",
-          sub: "AI pipelines, hackathons & DBs",
-          accent: "violet",
+          sub: "AI, hackathons & DBs",
         },
       ],
     },
     about: {
-      eyebrow: "01 // Profile & Stack",
+      eyebrow: "01 · Profile & Stack",
       title: "Learning fast through code, experiments, and shipping",
       paragraphs: [
         "I study Big Data Analysis at Astana IT University (Year 1, GPA 3.57). I enjoy structured problem solving — relational schemas, SQL queries, algorithms, and clean architecture.",
@@ -547,23 +505,20 @@ export const CONTENT: Record<Locale, SiteContent> = {
       stackGroups: [
         {
           label: "AI-Assisted Engineering",
-          accent: "violet",
           items: ["Claude Code", "Codex", "Antigravity"],
         },
         {
           label: "Languages & Core",
-          accent: "teal",
           items: ["Python", "SQL", "C++", "Git", "Docker", "REST APIs", "Excel"],
         },
         {
           label: "Web & Production",
-          accent: "orange",
           items: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
         },
       ],
     },
     projects: {
-      eyebrow: "02 // Projects",
+      eyebrow: "02 · Projects",
       title: "What I've built and launched",
       subtitle:
         "Hands-on work spanning an end-to-end Claude Code media channel, two Buildathon Ohio tracks, an AI student prototype, and secure database systems.",
@@ -579,7 +534,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "youtube-claude",
           category: "ai",
-          accent: "violet",
           title: "History & Economics YouTube Channel",
           subtitle: "End-to-end Claude Code production pipeline for a global audience",
           summary:
@@ -592,14 +546,13 @@ export const CONTENT: Record<Locale, SiteContent> = {
           tags: ["Claude Code", "Content Engineering", "Global Audience", "Long-form"],
           metric: "3 long-form videos",
           link: {
-            label: "YouTube Channel",
+            label: "Open YouTube",
             url: LINKS.youtube,
           },
         },
         {
           id: "blast-radius",
           category: "hackathon",
-          accent: "teal",
           title: "Blast Radius — CI Test Sharding",
           subtitle: "Buildathon Ohio · Track 2",
           summary:
@@ -619,7 +572,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "mech-royale",
           category: "hackathon",
-          accent: "teal",
           title: "Mech-Royale-Bot",
           subtitle: "Buildathon Ohio · Track 1 (Team anti-67)",
           summary:
@@ -639,7 +591,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "study-os",
           category: "ai",
-          accent: "violet",
           title: "StudyOS",
           subtitle: "AI-built all-in-one student workspace prototype",
           summary:
@@ -655,7 +606,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "spendwise",
           category: "university",
-          accent: "orange",
           title: "SpendWise — Expense Analytics DB",
           subtitle: "AITU · Relational Schema, RBAC & Analytics",
           summary:
@@ -671,7 +621,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "quickbite",
           category: "university",
-          accent: "orange",
           title: "QuickBite — Secure Delivery DB",
           subtitle: "AITU · Database Architecture & OWASP / NIST Security",
           summary:
@@ -687,7 +636,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
       ],
     },
     aiWorkflow: {
-      eyebrow: "03 // AI Workflow",
+      eyebrow: "03 · AI Workflow",
       title: "AI as an engineering multiplier, never a blind crutch",
       subtitle:
         "I work daily with Claude Code, Codex, and Antigravity — pairing fast generation with careful code reading and verification.",
@@ -699,7 +648,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
           description:
             "Define goals, schemas, and constraints upfront so AI solves the exact problem cleanly.",
           toolTag: "Spec First",
-          accent: "orange",
         },
         {
           number: "02",
@@ -707,7 +655,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
           description:
             "Build a working slice with Claude Code, Codex, or Antigravity and test against real inputs.",
           toolTag: "Claude Code",
-          accent: "violet",
         },
         {
           number: "03",
@@ -715,7 +662,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
           description:
             "Read diffs line by line, run type/build/Docker checks, and handle edge cases before committing.",
           toolTag: "Git & Build",
-          accent: "teal",
         },
         {
           number: "04",
@@ -723,7 +669,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
           description:
             "Extend AI workflows beyond code into research, data synthesis, and global media production.",
           toolTag: "Automation",
-          accent: "orange",
         },
       ],
     },
@@ -735,24 +680,21 @@ export const CONTENT: Record<Locale, SiteContent> = {
           title: "AI & Agentic Systems",
           description:
             "Exploring how modern coding agents let small teams build and iterate at 10x speed.",
-          accent: "violet",
         },
         {
           title: "Content Making",
           description:
             "Crafting narrative pacing, visual structure, and engaging long-form videos for international viewers.",
-          accent: "orange",
         },
         {
           title: "History & Economics",
           description:
             "Studying how markets, incentives, and historical turning points shape the modern world.",
-          accent: "teal",
         },
       ],
     },
     learning: {
-      eyebrow: "04 // Internship Goals",
+      eyebrow: "04 · Internship Goals",
       title: "What I want to master with the team",
       subtitle:
         "Looking for real ownership and mentorship — shipping production features used by people around the world.",
@@ -786,15 +728,13 @@ export const CONTENT: Record<Locale, SiteContent> = {
       ],
     },
     contact: {
-      eyebrow: "05 // Contact",
+      eyebrow: "05 · Contact",
       title: "Ready to build with SkyWhisper & MonoLotus",
       subtitle:
         "Curious, self-directed, and ready to learn fast from a mentor while shipping real product value.",
       telegramCta: "Message on Telegram (@Al1kaak)",
-      copyTelegram: "Copy @Al1kaak",
-      copied: "Copied!",
       githubLabel: "GitHub",
-      youtubeLabel: "YouTube",
+      youtubeLabel: "YouTube Channel",
     },
     footer: {
       builtWith: "Zhalgas Nurdaulet · Next.js + TypeScript + Tailwind CSS",
@@ -822,49 +762,37 @@ export const CONTENT: Record<Locale, SiteContent> = {
       roleHighlight: "AI-әзірлеуші (Тағылымдама)",
       roleSuffix: "· Big Data Analysis & AI Workflows",
       lead: "Жаңа технологияларды тез меңгеріп, Claude Code, Codex және Antigravity көмегімен идеяларды нақты жүйеге айналдырамын — Python/Docker хакатондарынан бастап шетелдік YouTube-арнаға дейін. Нақты өнім жасап, AI Product Engineer деңгейіне өскім келеді.",
-      primaryCta: "Telegram-ға жазу",
-      secondaryCta: "Жобаларды көру",
-      terminalTitle: "claude-code — session",
-      terminalLines: [
-        {
-          prompt: "whoami",
-          output: "Zhalgas Nurdaulet · Astana IT University (Big Data)",
-          color: "teal",
-        },
-        {
-          prompt: "stack --ai",
-          output: "Claude Code · Codex · Antigravity · Next.js · Python · SQL",
-          color: "violet",
-        },
-        {
-          prompt: "goal --next",
-          output: "Ship production features → Grow into AI Product Engineer",
-          color: "orange",
-        },
-      ],
+      primaryCta: "Telegram (@Al1kaak)",
+      youtubeCta: "YouTube-арна",
+      secondaryCta: "Жобалар",
+      youtubeSpotlight: {
+        eyebrow: "Негізгі кейс · Claude Code",
+        title: "Тарих және экономика туралы YouTube-арна",
+        description:
+          "Шетелдік аудиторияға арналған ағылшын тілді арна. Зерттеу, сценарий құрылымы, дерек жинау және өндірісті автоматтандыру Claude Code арқылы жасалды.",
+        metric: "3 long-form видео",
+        cta: "YouTube-тан көру",
+      },
       stats: [
         {
           label: "Университет",
           value: "AITU",
           sub: "Big Data Analysis · 1-курс",
-          accent: "teal",
         },
         {
           label: "Үлгерім",
           value: "GPA 3.57",
-          sub: "SQL және деректер негізі",
-          accent: "orange",
+          sub: "SQL және деректер",
         },
         {
           label: "Тәжірибе",
           value: "6 жоба",
-          sub: "AI, хакатон және ДҚ жүйелері",
-          accent: "violet",
+          sub: "AI, хакатон және ДҚ",
         },
       ],
     },
     about: {
-      eyebrow: "01 // Профиль және стек",
+      eyebrow: "01 · Профиль және стек",
       title: "Код, тәжірибе және нақты жобалар арқылы тез үйренемін",
       paragraphs: [
         "Astana IT University-де «Big Data Analysis» мамандығының 1-курсында оқимын (GPA 3.57). Реляциялық дерекқорлар, SQL, алгоритмдер және жүйелі логика маған қызық.",
@@ -880,23 +808,20 @@ export const CONTENT: Record<Locale, SiteContent> = {
       stackGroups: [
         {
           label: "AI-әзірлеу",
-          accent: "violet",
           items: ["Claude Code", "Codex", "Antigravity"],
         },
         {
           label: "Тілдер мен инженерия",
-          accent: "teal",
           items: ["Python", "SQL", "C++", "Git", "Docker", "REST API", "Excel"],
         },
         {
           label: "Веб және продакшен",
-          accent: "orange",
           items: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
         },
       ],
     },
     projects: {
-      eyebrow: "02 // Жобалар",
+      eyebrow: "02 · Жобалар",
       title: "Құрастырған және іске қосқан жұмыстарым",
       subtitle:
         "Claude Code медиа-пайплайны, Buildathon Ohio хакатонының екі трегі, AI-прототип және қорғалған дерекқор жүйелері.",
@@ -912,7 +837,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "youtube-claude",
           category: "ai",
-          accent: "violet",
           title: "YouTube-арна: History & Economics",
           subtitle: "Шетелдік аудиторияға арналған толық Claude Code пайплайны",
           summary:
@@ -925,14 +849,13 @@ export const CONTENT: Record<Locale, SiteContent> = {
           tags: ["Claude Code", "Content Engineering", "Global Audience", "Long-form"],
           metric: "3 long-form видео",
           link: {
-            label: "YouTube-арна",
+            label: "YouTube ашу",
             url: LINKS.youtube,
           },
         },
         {
           id: "blast-radius",
           category: "hackathon",
-          accent: "teal",
           title: "Blast Radius — CI Test Sharding",
           subtitle: "Buildathon Ohio · Track 2",
           summary:
@@ -952,7 +875,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "mech-royale",
           category: "hackathon",
-          accent: "teal",
           title: "Mech-Royale-Bot",
           subtitle: "Buildathon Ohio · Track 1 (Team anti-67)",
           summary:
@@ -972,7 +894,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "study-os",
           category: "ai",
-          accent: "violet",
           title: "StudyOS",
           subtitle: "Студенттерге арналған AI-прототип платформа",
           summary:
@@ -988,7 +909,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "spendwise",
           category: "university",
-          accent: "orange",
           title: "SpendWise — Expense Analytics DB",
           subtitle: "AITU · Реляциялық ДҚ, RBAC және аналитика",
           summary:
@@ -1004,7 +924,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "quickbite",
           category: "university",
-          accent: "orange",
           title: "QuickBite — Secure Delivery DB",
           subtitle: "AITU · ДҚ архитектурасы және OWASP / NIST Security",
           summary:
@@ -1020,7 +939,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
       ],
     },
     aiWorkflow: {
-      eyebrow: "03 // AI-мен жұмыс",
+      eyebrow: "03 · AI-мен жұмыс",
       title: "AI — ойлауды алмастырмайтын инженерлік үдеткіш",
       subtitle:
         "Күн сайын Claude Code, Codex және Antigravity құралдарымен жұмыс істеймін: декомпозициядан бастап кодты тексеруге дейін.",
@@ -1032,7 +951,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
           description:
             "Алдымен мақсат пен дерек құрылымын нақтылап, AI-ға дәл бағыт беремін.",
           toolTag: "Spec First",
-          accent: "orange",
         },
         {
           number: "02",
@@ -1040,7 +958,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
           description:
             "Claude Code, Codex немесе Antigravity арқылы жұмыс нұсқасын тез құрастырып тексеремін.",
           toolTag: "Claude Code",
-          accent: "violet",
         },
         {
           number: "03",
@@ -1048,7 +965,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
           description:
             "Генерацияланған кодты оқып, типтерді, билд пен Docker-ді коммит алдында тексеремін.",
           toolTag: "Git & Build",
-          accent: "teal",
         },
         {
           number: "04",
@@ -1056,7 +972,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
           description:
             "Тәсілді кодтан тыс дерек талдау мен YouTube медиа өндірісіне дейін кеңейтемін.",
           toolTag: "Automation",
-          accent: "orange",
         },
       ],
     },
@@ -1068,24 +983,21 @@ export const CONTENT: Record<Locale, SiteContent> = {
           title: "AI және агенттік жүйелер",
           description:
             "Шағын командаларға үлкен жылдамдық беретін жаңа AI құралдарын зерттеу.",
-          accent: "violet",
         },
         {
           title: "Контент-мейкинг",
           description:
             "Күрделі тақырыптарды шетелдік аудиторияға қызықты сторителлинг арқылы жеткізу.",
-          accent: "orange",
         },
         {
           title: "Тарих және экономика",
           description:
             "Нарықтар мен тарихи өзгерістердің қалай жұмыс істейтінін талдау.",
-          accent: "teal",
         },
       ],
     },
     learning: {
-      eyebrow: "04 // Тағылымдама мақсаттары",
+      eyebrow: "04 · Тағылымдама мақсаттары",
       title: "Командада не үйренгім келеді",
       subtitle:
         "Тәлімгермен бірге нақты өнім міндеттерін орындап, әлем қолданушыларына арналған фичаларды продакшенге шығарғым келеді.",
@@ -1119,15 +1031,13 @@ export const CONTENT: Record<Locale, SiteContent> = {
       ],
     },
     contact: {
-      eyebrow: "05 // Байланыс",
+      eyebrow: "05 · Байланыс",
       title: "SkyWhisper & MonoLotus міндеттеріне қосылуға дайынмын",
       subtitle:
         "Тез үйренемін, бөлшектерге мұқиятпын және алғашқы күннен нақты фичалар үшін жауапкершілік алуға дайынмын.",
       telegramCta: "Telegram-ға жазу (@Al1kaak)",
-      copyTelegram: "@Al1kaak көшіру",
-      copied: "Көшірілді!",
       githubLabel: "GitHub",
-      youtubeLabel: "YouTube",
+      youtubeLabel: "YouTube-арна",
     },
     footer: {
       builtWith: "Жалғас Нұрдәулет · Next.js + TypeScript + Tailwind CSS",
