@@ -13,7 +13,6 @@ import {
   Send,
   Sparkles,
   Video,
-  Zap,
 } from "lucide-react";
 import {
   CONTENT,
@@ -586,13 +585,6 @@ export default function PortfolioPage() {
                   </p>
                 </div>
               ))}
-            </div>
-
-            <div className="mt-4 flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 py-3">
-              <Zap className="h-4 w-4 shrink-0 text-teal-400" />
-              <p className="text-xs leading-relaxed text-zinc-300 sm:text-sm">
-                {t.aiWorkflow.note}
-              </p>
             </div>
           </SpotlightCard>
         </section>

@@ -97,7 +97,6 @@ export interface SiteContent {
     eyebrow: string;
     title: string;
     subtitle: string;
-    note: string;
     steps: WorkflowStep[];
   };
   interests: {
@@ -138,9 +137,9 @@ export const LINKS = {
 export const CONTENT: Record<Locale, SiteContent> = {
   ru: {
     meta: {
-      title: "Жалгас Нурдаулет — AI-разработчик (Стажёр)",
+      title: "Жалгас Нурдаулет — Портфолио и резюме",
       description:
-        "Персональная страница Жалгаса Нурдаулета для отклика на позицию стажёра AI-разработчика в SkyWhisper & MonoLotus.",
+        "Портфолио Жалгаса Нурдаулета — AI-разработка, анализ данных, проекты и цели развития.",
     },
     nav: {
       about: "Обо мне",
@@ -150,10 +149,10 @@ export const CONTENT: Record<Locale, SiteContent> = {
       contact: "Контакт",
     },
     hero: {
-      badge: "SkyWhisper & MonoLotus · Mini-task",
+      badge: "Открыт к стажировке и работе",
       greeting: "Астана, Казахстан · 17 лет",
       name: "Жалгас Нурдаулет",
-      roleHighlight: "AI-разработчик (Стажёр)",
+      roleHighlight: "Junior / Intern AI Developer",
       roleSuffix: "· Big Data Analysis & AI Workflows",
       lead: "Быстро осваиваю новые технологии и превращаю идеи в работающие системы с помощью Claude Code, Codex и Antigravity — от хакатонов на Python/Docker до англоязычного YouTube-канала. Хочу выпускать живые продукты и вырасти в AI Product Engineer.",
       primaryCta: "Telegram (@Al1kaak)",
@@ -337,7 +336,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
       title: "AI как инженерный ускоритель, а не замена головы",
       subtitle:
         "Каждый день работаю в связке с Claude Code, Codex и Antigravity — от декомпозиции задачи до проверки диффов и релиза.",
-      note: "Этот сайт собран специально для мини-задания на стеке команды (Next.js + TypeScript + Tailwind CSS) с мгновенным переключением RU / EN / KZ — в духе мультиязычных продуктов SkyWhisper и MonoLotus.",
       steps: [
         {
           number: "01",
@@ -426,24 +424,24 @@ export const CONTENT: Record<Locale, SiteContent> = {
     },
     contact: {
       eyebrow: "05 · Связь",
-      title: "Готов включиться в задачи SkyWhisper & MonoLotus",
+      title: "Открыт к стажировке, работе и реальным задачам",
       subtitle:
-        "Быстро учусь, внимательно отношусь к деталям и готов брать ответственность за реальные функции с первого дня.",
+        "Быстро учусь, внимательно отношусь к деталям и готов брать ответственность за продуктовые функции с первого дня.",
       telegramCta: "Написать в Telegram (@Al1kaak)",
       githubLabel: "GitHub",
       youtubeLabel: "YouTube-канал",
     },
     footer: {
-      builtWith: "Жалгас Нурдаулет · Next.js + TypeScript + Tailwind CSS",
-      location: "Астана · 2026",
+      builtWith: "© 2026 Жалгас Нурдаулет",
+      location: "Астана, Казахстан",
     },
   },
 
   en: {
     meta: {
-      title: "Zhalgas Nurdaulet — AI Developer Intern",
+      title: "Zhalgas Nurdaulet — Portfolio & Resume",
       description:
-        "Personal portfolio of Zhalgas Nurdaulet for the AI Developer Intern (Claude Code) role at SkyWhisper & MonoLotus.",
+        "Portfolio of Zhalgas Nurdaulet — AI-assisted engineering, Big Data Analysis, projects, and career goals.",
     },
     nav: {
       about: "Profile",
@@ -453,10 +451,10 @@ export const CONTENT: Record<Locale, SiteContent> = {
       contact: "Contact",
     },
     hero: {
-      badge: "SkyWhisper & MonoLotus · Mini-task",
+      badge: "Open to Internship & Work",
       greeting: "Astana, Kazakhstan · Age 17",
       name: "Zhalgas Nurdaulet",
-      roleHighlight: "AI Developer Intern",
+      roleHighlight: "Junior / Intern AI Developer",
       roleSuffix: "· Big Data Analysis & AI Workflows",
       lead: "I pick up new stacks fast and turn ideas into working systems using Claude Code, Codex, and Antigravity — from Python/Docker hackathons to an English-language YouTube channel. Driven to ship live features and grow into an AI Product Engineer.",
       primaryCta: "Telegram (@Al1kaak)",
@@ -640,7 +638,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
       title: "AI as an engineering multiplier, never a blind crutch",
       subtitle:
         "I work daily with Claude Code, Codex, and Antigravity — pairing fast generation with careful code reading and verification.",
-      note: "This portfolio was built on the team's stack (Next.js + TypeScript + Tailwind CSS) with instant RU / EN / KZ switching — reflecting SkyWhisper & MonoLotus serving users across 20+ languages.",
       steps: [
         {
           number: "01",
@@ -729,24 +726,24 @@ export const CONTENT: Record<Locale, SiteContent> = {
     },
     contact: {
       eyebrow: "05 · Contact",
-      title: "Ready to build with SkyWhisper & MonoLotus",
+      title: "Open to internships, roles, and real product work",
       subtitle:
-        "Curious, self-directed, and ready to learn fast from a mentor while shipping real product value.",
+        "Curious, self-directed, and ready to learn fast while shipping real product value.",
       telegramCta: "Message on Telegram (@Al1kaak)",
       githubLabel: "GitHub",
       youtubeLabel: "YouTube Channel",
     },
     footer: {
-      builtWith: "Zhalgas Nurdaulet · Next.js + TypeScript + Tailwind CSS",
-      location: "Astana · 2026",
+      builtWith: "© 2026 Zhalgas Nurdaulet",
+      location: "Astana, Kazakhstan",
     },
   },
 
   kz: {
     meta: {
-      title: "Жалғас Нұрдәулет — AI-әзірлеуші (Тағылымдама)",
+      title: "Жалғас Нұрдәулет — Портфолио және түйіндеме",
       description:
-        "SkyWhisper & MonoLotus командасындағы AI-әзірлеуші тағылымдамасына арналған Жалғас Нұрдәулеттің жеке парақшасы.",
+        "Жалғас Нұрдәулеттің портфолиосы — AI-әзірлеу, деректерді талдау, жобалар және мақсаттар.",
     },
     nav: {
       about: "Профиль",
@@ -756,10 +753,10 @@ export const CONTENT: Record<Locale, SiteContent> = {
       contact: "Байланыс",
     },
     hero: {
-      badge: "SkyWhisper & MonoLotus · Mini-task",
+      badge: "Тағылымдама мен жұмысқа ашықпын",
       greeting: "Астана, Қазақстан · 17 жас",
       name: "Жалғас Нұрдәулет",
-      roleHighlight: "AI-әзірлеуші (Тағылымдама)",
+      roleHighlight: "Junior / Intern AI Developer",
       roleSuffix: "· Big Data Analysis & AI Workflows",
       lead: "Жаңа технологияларды тез меңгеріп, Claude Code, Codex және Antigravity көмегімен идеяларды нақты жүйеге айналдырамын — Python/Docker хакатондарынан бастап шетелдік YouTube-арнаға дейін. Нақты өнім жасап, AI Product Engineer деңгейіне өскім келеді.",
       primaryCta: "Telegram (@Al1kaak)",
@@ -943,7 +940,6 @@ export const CONTENT: Record<Locale, SiteContent> = {
       title: "AI — ойлауды алмастырмайтын инженерлік үдеткіш",
       subtitle:
         "Күн сайын Claude Code, Codex және Antigravity құралдарымен жұмыс істеймін: декомпозициядан бастап кодты тексеруге дейін.",
-      note: "Бұл сайт команда стегінде (Next.js + TypeScript + Tailwind CSS) RU / EN / KZ тілдерімен жасалды — SkyWhisper мен MonoLotus-тың 20+ тілдегі өнімдеріне үндес.",
       steps: [
         {
           number: "01",
@@ -1032,7 +1028,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
     },
     contact: {
       eyebrow: "05 · Байланыс",
-      title: "SkyWhisper & MonoLotus міндеттеріне қосылуға дайынмын",
+      title: "Тағылымдамаға, жұмысқа және нақты міндеттерге ашықпын",
       subtitle:
         "Тез үйренемін, бөлшектерге мұқиятпын және алғашқы күннен нақты фичалар үшін жауапкершілік алуға дайынмын.",
       telegramCta: "Telegram-ға жазу (@Al1kaak)",
@@ -1040,8 +1036,8 @@ export const CONTENT: Record<Locale, SiteContent> = {
       youtubeLabel: "YouTube-арна",
     },
     footer: {
-      builtWith: "Жалғас Нұрдәулет · Next.js + TypeScript + Tailwind CSS",
-      location: "Астана · 2026",
+      builtWith: "© 2026 Жалғас Нұрдәулет",
+      location: "Астана, Қазақстан",
     },
   },
 };

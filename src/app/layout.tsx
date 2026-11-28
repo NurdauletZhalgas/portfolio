@@ -21,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Жалгас Нурдаулет — AI Developer Intern",
+  title: "Жалгас Нурдаулет — Портфолио и резюме",
   description:
-    "Персональная страница Жалгаса Нурдаулета (Astana IT University, Big Data Analysis) — проекты, работа с Claude Code, интересы и цели развития.",
+    "Портфолио Жалгаса Нурдаулета (Astana IT University, Big Data Analysis) — проекты, AI-разработка, интересы и цели развития.",
 };
 
 export default function RootLayout({
