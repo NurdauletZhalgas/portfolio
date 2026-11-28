@@ -24,6 +24,18 @@ export const metadata: Metadata = {
   title: "Жалгас Нурдаулет — Портфолио и резюме",
   description:
     "Портфолио Жалгаса Нурдаулета (Astana IT University, Big Data Analysis) — проекты, AI-разработка, интересы и цели развития.",
+  openGraph: {
+    title: "Zhalgas Nurdaulet — Portfolio & Resume",
+    description:
+      "Junior / Intern AI Developer · Astana IT University (Big Data Analysis · GPA 3.57). Claude Code, Codex, Python, SQL, Next.js.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Zhalgas Nurdaulet — Portfolio & Resume",
+    description:
+      "Junior / Intern AI Developer · Astana IT University (Big Data Analysis · GPA 3.57).",
+  },
 };
 
 export default function RootLayout({

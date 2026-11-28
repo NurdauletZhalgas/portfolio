@@ -6,14 +6,17 @@ import {
   BookOpen,
   ChevronDown,
   Cpu,
+  Download,
   GraduationCap,
   Layers,
   MapPin,
   Play,
+  Search,
   Send,
   Sparkles,
   Video,
 } from "lucide-react";
+import CommandPalette from "@/components/CommandPalette";
 import {
   CONTENT,
   LINKS,
@@ -73,6 +76,18 @@ export default function PortfolioPage() {
     "youtube-claude": true,
     "blast-radius": true,
   });
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   useEffect(() => {
     const saved = window.localStorage.getItem("preferred-locale") as Locale | null;
@@ -88,6 +103,14 @@ export default function PortfolioPage() {
   }, [locale]);
 
   const t = CONTENT[locale];
+  const cvHref =
+    locale === "en"
+      ? "/Zhalgas-Nurdaulet-CV-EN.pdf"
+      : "/Zhalgas-Nurdaulet-CV-RU.pdf";
+  const cvFilename =
+    locale === "en"
+      ? "Zhalgas-Nurdaulet-CV-EN.pdf"
+      : "Zhalgas-Nurdaulet-CV-RU.pdf";
 
   const filteredProjects =
     activeCategory === "all"
@@ -140,29 +163,41 @@ export default function PortfolioPage() {
             ))}
           </nav>
 
-          {/* Clean Monochromatic + Orange Active Language Switcher */}
-          <div
-            role="group"
-            aria-label="Language switcher"
-            className="inline-flex items-center rounded-xl border border-white/[0.08] bg-[#090A0F] p-1"
-          >
-            {LOCALES.map((item) => {
-              const active = locale === item.code;
-              return (
-                <button
-                  key={item.code}
-                  type="button"
-                  onClick={() => setLocale(item.code)}
-                  className={`cursor-pointer rounded-lg px-2.5 py-1 font-mono text-xs font-semibold transition-colors ${
-                    active
-                      ? "bg-orange-500 text-white"
-                      : "text-zinc-400 hover:text-white"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/[0.08] bg-[#090A0F] px-2.5 py-1.5 text-xs text-zinc-400 transition-colors hover:border-white/20 hover:text-white"
+              aria-label="Open command menu"
+            >
+              <Search className="h-3.5 w-3.5 text-orange-400" />
+              <span className="hidden font-mono text-[11px] sm:inline">Ctrl K</span>
+            </button>
+
+            {/* Clean Monochromatic + Orange Active Language Switcher */}
+            <div
+              role="group"
+              aria-label="Language switcher"
+              className="inline-flex items-center rounded-xl border border-white/[0.08] bg-[#090A0F] p-1"
+            >
+              {LOCALES.map((item) => {
+                const active = locale === item.code;
+                return (
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => setLocale(item.code)}
+                    className={`cursor-pointer rounded-lg px-2.5 py-1 font-mono text-xs font-semibold transition-colors ${
+                      active
+                        ? "bg-orange-500 text-white"
+                        : "text-zinc-400 hover:text-white"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </header>
@@ -221,6 +256,15 @@ export default function PortfolioPage() {
                 <Play className="h-3.5 w-3.5 fill-current" />
                 {t.hero.youtubeCta}
                 <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+
+              <a
+                href={cvHref}
+                download={cvFilename}
+                className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-zinc-100 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08]"
+              >
+                <Download className="h-4 w-4 text-orange-400" />
+                {t.hero.cvCta}
               </a>
 
               <a
@@ -671,6 +715,15 @@ export default function PortfolioPage() {
                 </a>
 
                 <a
+                  href={cvHref}
+                  download={cvFilename}
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.08]"
+                >
+                  <Download className="h-4 w-4 text-orange-400" />
+                  {t.hero.cvCta}
+                </a>
+
+                <a
                   href={LINKS.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -703,6 +756,13 @@ export default function PortfolioPage() {
           <span>{t.footer.location}</span>
         </div>
       </footer>
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        locale={locale}
+        onSelectLocale={setLocale}
+      />
     </div>
   );
 }

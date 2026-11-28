@@ -58,6 +58,7 @@ export interface SiteContent {
     lead: string;
     primaryCta: string;
     youtubeCta: string;
+    cvCta: string;
     secondaryCta: string;
     youtubeSpotlight: {
       eyebrow: string;
@@ -157,6 +158,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
       lead: "Быстро осваиваю новые технологии и превращаю идеи в работающие системы с помощью Claude Code, Codex и Antigravity — от хакатонов на Python/Docker до англоязычного YouTube-канала. Хочу выпускать живые продукты и вырасти в AI Product Engineer.",
       primaryCta: "Telegram (@Al1kaak)",
       youtubeCta: "YouTube-канал",
+      cvCta: "Резюме (PDF)",
       secondaryCta: "Проекты",
       youtubeSpotlight: {
         eyebrow: "Главный кейс · Claude Code",
@@ -459,6 +461,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
       lead: "I pick up new stacks fast and turn ideas into working systems using Claude Code, Codex, and Antigravity — from Python/Docker hackathons to an English-language YouTube channel. Driven to ship live features and grow into an AI Product Engineer.",
       primaryCta: "Telegram (@Al1kaak)",
       youtubeCta: "YouTube Channel",
+      cvCta: "Resume (PDF)",
       secondaryCta: "Projects",
       youtubeSpotlight: {
         eyebrow: "Featured Case · Claude Code",
@@ -761,6 +764,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
       lead: "Жаңа технологияларды тез меңгеріп, Claude Code, Codex және Antigravity көмегімен идеяларды нақты жүйеге айналдырамын — Python/Docker хакатондарынан бастап шетелдік YouTube-арнаға дейін. Нақты өнім жасап, AI Product Engineer деңгейіне өскім келеді.",
       primaryCta: "Telegram (@Al1kaak)",
       youtubeCta: "YouTube-арна",
+      cvCta: "Түйіндеме (PDF)",
       secondaryCta: "Жобалар",
       youtubeSpotlight: {
         eyebrow: "Негізгі кейс · Claude Code",
