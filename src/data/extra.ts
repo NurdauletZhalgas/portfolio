@@ -21,8 +21,6 @@ interface ExtraContent {
     title: string;
     subtitle: string;
     steps: { tag: string; title: string; text: string }[];
-    fixedTitle: string;
-    fixed: string[];
     repoCta: string;
     pullCta: string;
   };
@@ -54,14 +52,6 @@ export const EXTRA: Record<Locale, ExtraContent> = {
           text: "Изменения в отдельной ветке: проверка типов, сборка, просмотр в браузере, затем слияние.",
         },
       ],
-      fixedTitle: "Что нашёл аудит и что исправлено",
-      fixed: [
-        "Убран прототип, который я не смог бы защитить по коду.",
-        "Убрано утверждение, которое не было подтверждено измерением.",
-        "У каждого языка появился свой адрес, страницы отдаются уже на нужном языке.",
-        "Добавлены меню на телефоне, управление с клавиатуры и подписи для экранных дикторов.",
-        "Добавлены sitemap, robots.txt и canonical; закрыты предупреждения npm audit.",
-      ],
       repoCta: "Код сайта",
       pullCta: "Pull request с исправлениями",
     },
@@ -91,14 +81,6 @@ export const EXTRA: Record<Locale, ExtraContent> = {
           text: "Changes on a separate branch: type check, build, browser check, then merge.",
         },
       ],
-      fixedTitle: "What the audit found and what got fixed",
-      fixed: [
-        "Removed a prototype whose code I could not defend.",
-        "Removed a claim that no measurement backed up.",
-        "Each language now has its own URL and is rendered on the server in that language.",
-        "Added a mobile menu, keyboard support and screen reader labels.",
-        "Added sitemap, robots.txt and canonical links; cleared the npm audit warnings.",
-      ],
       repoCta: "Source code",
       pullCta: "Pull request with the fixes",
     },
@@ -127,14 +109,6 @@ export const EXTRA: Record<Locale, ExtraContent> = {
           title: "Түзетулер",
           text: "Өзгерістер бөлек тармақта: типтерді тексеру, билд, браузерден қарау, содан кейін біріктіру.",
         },
-      ],
-      fixedTitle: "Аудит не тапты және не түзетілді",
-      fixed: [
-        "Кодын қорғай алмайтын прототип алынып тасталды.",
-        "Өлшеммен расталмаған тұжырым алынып тасталды.",
-        "Әр тілдің өз мекенжайы пайда болды, бет серверден сол тілде беріледі.",
-        "Телефонға мәзір, пернетақтамен басқару және экрандық дикторға арналған белгілер қосылды.",
-        "Sitemap, robots.txt және canonical қосылды; npm audit ескертулері жойылды.",
       ],
       repoCta: "Сайт коды",
       pullCta: "Түзетулер бар pull request",

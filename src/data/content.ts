@@ -235,12 +235,8 @@ export const CONTENT: Record<Locale, SiteContent> = {
           title: "Border Economics",
           subtitle: "YouTube-канал и продакшен-пайплайн на Claude Code",
           summary:
-            "Англоязычный канал о том, как исчезнувшие границы и империи до сих пор видны в экономике. Путь каждого видео: ресёрч → факт-чек → сценарий → озвучка → визуал → монтаж.",
-          details: [
-            "Опубликовано 4 длинных видео и 2 Shorts; лучшее — «This Country Is Still Split by a Dynasty That Died in 1918», около 14,7 тыс. просмотров (на 02.12.2026).",
-            "Озвучка генерируется Python-скриптом через API ElevenLabs, карты и графики — `matplotlib` и HTML/CSS-анимация с покадровым рендером в MP4.",
-            "Перед озвучкой каждый сценарий проходит факт-чек по списку спорных утверждений.",
-          ],
+            "Англоязычный канал о том, как исчезнувшие границы и империи до сих пор видны в экономике.",
+          details: [],
           tags: ["Claude Code", "Content Engineering", "Global Audience", "Long-form"],
           metric: "14,7K просмотров",
           link: {
@@ -523,12 +519,8 @@ export const CONTENT: Record<Locale, SiteContent> = {
           title: "Border Economics",
           subtitle: "YouTube channel with a Claude Code production pipeline",
           summary:
-            "An English-language channel about how vanished borders and empires still show up in the economy. Every video goes: research → fact-check → script → voiceover → visuals → edit.",
-          details: [
-            "4 long videos and 2 Shorts published; the best one, “This Country Is Still Split by a Dynasty That Died in 1918”, has about 14.7K views (as of Dec 2, 2026).",
-            "A Python script generates the voiceover through the ElevenLabs API; maps and charts use `matplotlib` and HTML/CSS animation rendered frame by frame to MP4.",
-            "Every script is fact-checked against a list of disputable claims before voiceover.",
-          ],
+            "An English-language channel about how vanished borders and empires still show up in the economy.",
+          details: [],
           tags: ["Claude Code", "Content Engineering", "Global Audience", "Long-form"],
           metric: "14.7K views",
           link: {
@@ -811,12 +803,8 @@ export const CONTENT: Record<Locale, SiteContent> = {
           title: "Border Economics",
           subtitle: "YouTube-арна және Claude Code өндіріс пайплайны",
           summary:
-            "Жойылып кеткен шекаралар мен империялардың ізі экономикада әлі көрінетіні туралы ағылшын тілді арна. Әр видеоның жолы: зерттеу → фактілерді тексеру → сценарий → дыбыстау → визуал → монтаж.",
-          details: [
-            "4 ұзақ видео мен 2 Shorts жарияланды; ең үздігі «This Country Is Still Split by a Dynasty That Died in 1918» — шамамен 14,7 мың қаралым (02.12.2026 жағдайы бойынша).",
-            "Дыбыстауды Python-скрипт ElevenLabs API арқылы жасайды; карталар мен графиктер — `matplotlib` және MP4-ке кадрлап рендерленетін HTML/CSS анимациясы.",
-            "Дыбыстау алдында әр сценарийдің даулы тұжырымдары тізім бойынша тексеріледі.",
-          ],
+            "Жойылып кеткен шекаралар мен империялардың ізі экономикада әлі көрінетіні туралы ағылшын тілді арна.",
+          details: [],
           tags: ["Claude Code", "Content Engineering", "Global Audience", "Long-form"],
           metric: "14,7K қаралым",
           link: {
