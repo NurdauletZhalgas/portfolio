@@ -171,19 +171,19 @@ export const CONTENT: Record<Locale, SiteContent> = {
       },
       stats: [
         {
-          label: "Университет",
-          value: "AITU",
-          sub: "Big Data Analysis · 1 курс",
-        },
-        {
-          label: "Успеваемость",
-          value: "GPA 3.57",
-          sub: "База в SQL и данных",
-        },
-        {
           label: "Лучшее видео",
           value: "14,7K",
           sub: "просмотров на YouTube",
+        },
+        {
+          label: "Демо оплаты",
+          value: "0,6 с",
+          sub: "от оплаты до отчёта",
+        },
+        {
+          label: "Хакатон",
+          value: "5,06",
+          sub: "оценка бота, было 1,27",
         },
       ],
     },
@@ -191,8 +191,8 @@ export const CONTENT: Record<Locale, SiteContent> = {
       eyebrow: "01 · Профиль и стек",
       title: "Учусь через практику, код и реальные запуски",
       paragraphs: [
-        "Учусь на 1 курсе Astana IT University по направлению «Анализ больших данных» (GPA 3.57). Люблю системную логику: реляционные базы данных, SQL, алгоритмы и чистую архитектуру.",
-        "Вне пар собираю проекты с AI-агентами: участвовал в Buildathon Ohio, веду англоязычный YouTube-канал и автоматизирую его продакшен. Разбираюсь в чужом коде и довожу задачи до рабочего результата.",
+        "В учёбе мне ближе всего системная логика: реляционные базы данных, SQL, алгоритмы и чистая архитектура.",
+        "Вне пар собираю проекты с AI-агентами: участвовал в Buildathon Ohio, веду англоязычный YouTube-канал и автоматизирую его продакшен, сделал с Claude Code демо платёжной цепочки на Stripe и Trigger.dev. Разбираюсь в чужом коде и довожу задачи до рабочего результата.",
       ],
       educationTitle: "Образование",
       university: "Astana IT University",
@@ -212,7 +212,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         },
         {
           label: "Веб и продакшен",
-          items: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+          items: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel", "Firebase", "Stripe"],
         },
       ],
     },
@@ -410,7 +410,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           title: "Платежи и фоновые джобы",
           description:
-            "На практике освоить биллинг, вебхуки и надёжные фоновые задачи с помощью Stripe и Trigger.dev.",
+            "Демо в тестовом режиме уже собрал. Дальше хочу боевой биллинг: подписки, возвраты и мониторинг фоновых задач.",
           stack: ["Stripe", "Trigger.dev", "Webhooks"],
         },
         {
@@ -470,19 +470,19 @@ export const CONTENT: Record<Locale, SiteContent> = {
       },
       stats: [
         {
-          label: "University",
-          value: "AITU",
-          sub: "Big Data Analysis · Year 1",
-        },
-        {
-          label: "Academic",
-          value: "GPA 3.57",
-          sub: "Strong SQL & data core",
-        },
-        {
           label: "Top video",
           value: "14.7K",
           sub: "views on YouTube",
+        },
+        {
+          label: "Payment demo",
+          value: "0.6 s",
+          sub: "from payment to report",
+        },
+        {
+          label: "Hackathon",
+          value: "5.06",
+          sub: "bot score, up from 1.27",
         },
       ],
     },
@@ -490,8 +490,8 @@ export const CONTENT: Record<Locale, SiteContent> = {
       eyebrow: "01 · Profile & Stack",
       title: "Learning fast through code, experiments, and shipping",
       paragraphs: [
-        "I study Big Data Analysis at Astana IT University (Year 1, GPA 3.57). I enjoy structured problem solving — relational schemas, SQL queries, algorithms, and clean architecture.",
-        "Outside lectures I build with AI coding agents: I entered Buildathon Ohio, run an English-language YouTube channel and automate its production. I dig into unfamiliar code and push tasks to a working result.",
+        "At university I enjoy structured problem solving most: relational schemas, SQL queries, algorithms, and clean architecture.",
+        "Outside lectures I build with AI coding agents: I entered Buildathon Ohio, run an English-language YouTube channel and automate its production, and built a Stripe + Trigger.dev payment demo with Claude Code. I dig into unfamiliar code and push tasks to a working result.",
       ],
       educationTitle: "Education",
       university: "Astana IT University",
@@ -511,7 +511,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         },
         {
           label: "Web & Production",
-          items: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+          items: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel", "Firebase", "Stripe"],
         },
       ],
     },
@@ -709,7 +709,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           title: "Payments & Async Workflows",
           description:
-            "Work directly with real-world billing, webhooks, and background job orchestration on Stripe and Trigger.dev.",
+            "I have built a test-mode demo. Next: real billing with subscriptions, refunds, and monitoring of background jobs.",
           stack: ["Stripe", "Trigger.dev", "Webhooks"],
         },
         {
@@ -769,19 +769,19 @@ export const CONTENT: Record<Locale, SiteContent> = {
       },
       stats: [
         {
-          label: "Университет",
-          value: "AITU",
-          sub: "Big Data Analysis · 1-курс",
-        },
-        {
-          label: "Үлгерім",
-          value: "GPA 3.57",
-          sub: "SQL және деректер",
-        },
-        {
           label: "Үздік видео",
           value: "14,7K",
           sub: "YouTube қаралымы",
+        },
+        {
+          label: "Төлем демосы",
+          value: "0,6 с",
+          sub: "төлемнен есепке дейін",
+        },
+        {
+          label: "Хакатон",
+          value: "5,06",
+          sub: "бот бағасы, бұрын 1,27",
         },
       ],
     },
@@ -789,8 +789,8 @@ export const CONTENT: Record<Locale, SiteContent> = {
       eyebrow: "01 · Профиль және стек",
       title: "Код, тәжірибе және нақты жобалар арқылы тез үйренемін",
       paragraphs: [
-        "Astana IT University-де «Big Data Analysis» мамандығының 1-курсында оқимын (GPA 3.57). Реляциялық дерекқорлар, SQL, алгоритмдер және жүйелі логика маған қызық.",
-        "Сабақтан тыс уақытта AI-агенттермен жобалар жасаймын: Buildathon Ohio хакатонына қатыстым, ағылшын тілді YouTube-арна жүргізіп, оның өндірісін автоматтандырамын. Бейтаныс кодты талдап, тапсырманы жұмыс істейтін нәтижеге жеткіземін.",
+        "Оқуда маған реляциялық дерекқорлар, SQL, алгоритмдер және жүйелі логика ең қызық.",
+        "Сабақтан тыс уақытта AI-агенттермен жобалар жасаймын: Buildathon Ohio хакатонына қатыстым, ағылшын тілді YouTube-арна жүргізіп, оның өндірісін автоматтандырамын, Claude Code көмегімен Stripe және Trigger.dev негізінде төлем демосын жасадым. Бейтаныс кодты талдап, тапсырманы жұмыс істейтін нәтижеге жеткіземін.",
       ],
       educationTitle: "Білім",
       university: "Astana IT University",
@@ -810,7 +810,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         },
         {
           label: "Веб және продакшен",
-          items: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+          items: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel", "Firebase", "Stripe"],
         },
       ],
     },
@@ -1008,7 +1008,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           title: "Төлемдер мен фондық процестер",
           description:
-            "Stripe пен Trigger.dev арқылы биллинг, вебхуктар және асинхронды тапсырмаларды меңгеру.",
+            "Тест режиміндегі демоны жасадым. Енді нақты биллинг: жазылымдар, қайтарулар және фондық тапсырмаларды бақылау.",
           stack: ["Stripe", "Trigger.dev", "Webhooks"],
         },
         {
