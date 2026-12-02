@@ -587,6 +587,7 @@ export default function PortfolioPage({ locale }: { locale: Locale }) {
                     )}
 
                     {/* Smooth Accordion */}
+                    {project.details.length > 0 && (
                     <div
                       id={detailsId}
                       className={`grid transition-all duration-300 ease-out ${
@@ -606,6 +607,7 @@ export default function PortfolioPage({ locale }: { locale: Locale }) {
                         </ul>
                       </div>
                     </div>
+                    )}
                   </div>
 
                   <div className="mt-5 border-t border-white/[0.07] pt-4">
@@ -620,7 +622,8 @@ export default function PortfolioPage({ locale }: { locale: Locale }) {
                       ))}
                     </div>
 
-                    <div className="mt-3.5 flex items-center justify-between gap-3">
+                    <div className="mt-3.5 flex items-center justify-between gap-3 [&>a]:ml-auto">
+                      {project.details.length > 0 && (
                       <button
                         type="button"
                         onClick={() => toggleProject(project.id)}
@@ -637,6 +640,7 @@ export default function PortfolioPage({ locale }: { locale: Locale }) {
                           }`}
                         />
                       </button>
+                      )}
 
                       {project.link && (
                         <a
@@ -711,16 +715,6 @@ export default function PortfolioPage({ locale }: { locale: Locale }) {
                 </li>
               ))}
             </ol>
-
-            <h3 className="mt-6 text-sm font-semibold text-white">{x.build.fixedTitle}</h3>
-            <ul className="mt-3 space-y-2 text-[13.5px] leading-relaxed text-zinc-300">
-              {x.build.fixed.map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-teal-400" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
 
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
               {[
