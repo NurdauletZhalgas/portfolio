@@ -1,25 +1,41 @@
-# Zhalgas Nurdaulet — Personal Page
+# Portfolio — Zhalgas Nurdaulet
 
-Personal portfolio page built as a mini-task for the **AI Developer Intern (Claude Code)** position at **SkyWhisper & MonoLotus**.
+Personal site of a first-year Big Data Analysis student, in Russian, English and Kazakh.
 
-## Highlights
+**Live:** https://nurdaulet-zhalgas.vercel.app · [English](https://nurdaulet-zhalgas.vercel.app/en) · [Қазақша](https://nurdaulet-zhalgas.vercel.app/kk)
 
-- **Stack**: Next.js (App Router), TypeScript, Tailwind CSS, Lucide Icons — aligned with the team's stack and ready for 1-click deployment on **Vercel**.
-- **Trilingual (`RU` / `EN` / `KZ`)**: Instant language switcher with `localStorage` persistence and automatic `<html lang>` updates.
-- **Editorial Light UI**: Clean typography (`Inter` + `JetBrains Mono`), hairline borders, zero generic AI gradients.
-- **Interactive Sections**: Filterable project showcase with expandable technical details, AI workflow breakdown, interests, and internship learning roadmap.
+## Stack
 
-## Run Locally
+Next.js (App Router), TypeScript, Tailwind CSS, Lucide icons, deployed on Vercel.
+
+## What is inside
+
+- Statically generated page per language (`/`, `/en`, `/kk`) with `hreflang`, canonical links, sitemap and robots.txt.
+- Project showcase with filters and expandable details.
+- `Ctrl+K` command palette, usable from the keyboard.
+- Mobile section menu, skip link, visible focus and reduced-motion support.
+- Open Graph image generated in code.
+- One-page PDF resumes generated from a script.
+
+## How it was built
+
+The first version was made with Antigravity. It was then audited and fixed with Claude Code, and the fixes went through a [pull request](https://github.com/NurdauletZhalgas/portfolio/pull/1). The code was written by AI agents; I set the goals, made the decisions and checked the results.
+
+## Run locally
 
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:3000
+npm run typecheck
+npm run build
+npm run resume     # rebuild the PDF resumes (needs Chrome or Edge)
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+## Layout
 
-## Deploy to Vercel
-
-1. Push this repository to GitHub.
-2. Go to [vercel.com/new](https://vercel.com/new) and import the repository.
-3. Click **Deploy** (Next.js is auto-detected).
+| Path | Contents |
+| --- | --- |
+| `src/data/` | All site text, per language |
+| `src/app/[locale]/` | Layout, metadata and page |
+| `src/components/` | Page and command palette |
+| `scripts/resume.mjs` | PDF resume generator |
