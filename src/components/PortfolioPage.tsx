@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowUpRight,
   BookOpen,
@@ -10,11 +12,13 @@ import {
   GraduationCap,
   Layers,
   MapPin,
+  Menu,
   Play,
   Search,
   Send,
   Sparkles,
   Video,
+  X,
 } from "lucide-react";
 import CommandPalette from "@/components/CommandPalette";
 import {
@@ -23,12 +27,8 @@ import {
   type Locale,
   type ProjectCategory,
 } from "@/data/content";
-
-const LOCALES: { code: Locale; label: string }[] = [
-  { code: "ru", label: "RU" },
-  { code: "en", label: "EN" },
-  { code: "kz", label: "KZ" },
-];
+import { BUILD_LINKS, EXTRA, VIDEOS } from "@/data/extra";
+import { LOCALE_CODES, ROUTES } from "@/lib/site";
 
 const CATEGORIES: ProjectCategory[] = ["all", "ai", "hackathon", "university"];
 
@@ -69,40 +69,38 @@ function SpotlightCard({
   );
 }
 
-export default function PortfolioPage() {
-  const [locale, setLocale] = useState<Locale>("ru");
+export default function PortfolioPage({ locale }: { locale: Locale }) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("all");
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
     "youtube-claude": true,
-    "blast-radius": true,
+    "mech-royale": true,
   });
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closePalette = useCallback(() => setPaletteOpen(false), []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      // e.code keeps the shortcut working on Russian and Kazakh layouts.
+      if ((e.ctrlKey || e.metaKey) && e.code === "KeyK") {
         e.preventDefault();
         setPaletteOpen((prev) => !prev);
       }
+      if (e.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  useEffect(() => {
-    const saved = window.localStorage.getItem("preferred-locale") as Locale | null;
-    if (saved && (saved === "ru" || saved === "en" || saved === "kz")) {
-      setLocale(saved);
-    }
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = locale === "kz" ? "kk" : locale;
-    document.title = CONTENT[locale].meta.title;
-    window.localStorage.setItem("preferred-locale", locale);
-  }, [locale]);
-
   const t = CONTENT[locale];
+  const x = EXTRA[locale];
+  const navItems = [
+    { href: "#about", label: t.nav.about },
+    { href: "#projects", label: t.nav.projects },
+    { href: "#ai-workflow", label: t.nav.aiWorkflow },
+    { href: "#learning", label: t.nav.learning },
+    { href: "#contact", label: t.nav.contact },
+  ];
   const cvHref =
     locale === "en"
       ? "/Zhalgas-Nurdaulet-CV-EN.pdf"
@@ -132,6 +130,13 @@ export default function PortfolioPage() {
         <div className="absolute top-[35%] right-10 h-[380px] w-[380px] rounded-full bg-teal-500/[0.05] blur-[150px]" />
       </div>
 
+      <a
+        href="#top"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950"
+      >
+        {x.skip}
+      </a>
+
       {/* Floating Glass Navbar */}
       <header className="sticky top-3 z-40 mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex items-center justify-between rounded-2xl border border-white/[0.08] bg-[#0D0F16]/85 px-4 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl">
@@ -146,13 +151,7 @@ export default function PortfolioPage() {
           </a>
 
           <nav className="hidden items-center gap-1 md:flex">
-            {[
-              { href: "#about", label: t.nav.about },
-              { href: "#projects", label: t.nav.projects },
-              { href: "#ai-workflow", label: t.nav.aiWorkflow },
-              { href: "#learning", label: t.nav.learning },
-              { href: "#contact", label: t.nav.contact },
-            ].map((item) => (
+            {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -169,6 +168,7 @@ export default function PortfolioPage() {
               onClick={() => setPaletteOpen(true)}
               className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/[0.08] bg-[#090A0F] px-2.5 py-1.5 text-xs text-zinc-400 transition-colors hover:border-white/20 hover:text-white"
               aria-label="Open command menu"
+              aria-haspopup="dialog"
             >
               <Search className="h-3.5 w-3.5 text-orange-400" />
               <span className="hidden font-mono text-[11px] sm:inline">Ctrl K</span>
@@ -180,26 +180,56 @@ export default function PortfolioPage() {
               aria-label="Language switcher"
               className="inline-flex items-center rounded-xl border border-white/[0.08] bg-[#090A0F] p-1"
             >
-              {LOCALES.map((item) => {
-                const active = locale === item.code;
+              {LOCALE_CODES.map((code) => {
+                const active = locale === code;
                 return (
-                  <button
-                    key={item.code}
-                    type="button"
-                    onClick={() => setLocale(item.code)}
-                    className={`cursor-pointer rounded-lg px-2.5 py-1 font-mono text-xs font-semibold transition-colors ${
-                      active
-                        ? "bg-orange-500 text-white"
-                        : "text-zinc-400 hover:text-white"
+                  <Link
+                    key={code}
+                    href={ROUTES[code].path}
+                    hrefLang={ROUTES[code].lang}
+                    scroll={false}
+                    aria-current={active ? "page" : undefined}
+                    className={`rounded-lg px-2.5 py-1 font-mono text-xs font-semibold transition-colors ${
+                      active ? "bg-orange-500 text-zinc-950" : "text-zinc-400 hover:text-white"
                     }`}
                   >
-                    {item.label}
-                  </button>
+                    {ROUTES[code].label}
+                  </Link>
                 );
               })}
             </div>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-white/[0.08] bg-[#090A0F] p-2 text-zinc-300 md:hidden"
+              aria-label={x.menu}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+            >
+              {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
           </div>
         </div>
+
+        {menuOpen && (
+          <nav
+            id="mobile-menu"
+            aria-label={x.menu}
+            className="mt-2 flex flex-col rounded-2xl border border-white/[0.08] bg-[#0D0F16] p-2 shadow-[0_12px_32px_rgba(0,0,0,0.6)] md:hidden"
+          >
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-300 hover:bg-white/[0.05] hover:text-white"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        )}
       </header>
 
       <main id="top" className="relative z-10 mx-auto max-w-6xl px-4 pt-6 pb-14 sm:px-6 sm:pt-9">
@@ -241,7 +271,7 @@ export default function PortfolioPage() {
                 href={LINKS.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-400"
+                className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-400"
               >
                 <Send className="h-4 w-4" />
                 {t.hero.primaryCta}
@@ -328,7 +358,7 @@ export default function PortfolioPage() {
             <div className="grid grid-cols-3 gap-3">
               {t.hero.stats.map((stat, idx) => (
                 <SpotlightCard key={stat.label} className="p-3.5 sm:p-4">
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
                     {stat.label}
                   </div>
                   <div
@@ -373,7 +403,7 @@ export default function PortfolioPage() {
                   <GraduationCap className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
                     {t.about.educationTitle} · {t.about.locationLabel}
                   </div>
                   <div className="text-sm font-semibold text-white sm:text-base">
@@ -437,7 +467,7 @@ export default function PortfolioPage() {
                     <Icon className="h-4 w-4" />
                   </div>
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
                       {t.interests.eyebrow}
                     </div>
                     <h3 className="text-sm font-semibold text-white">
@@ -477,6 +507,7 @@ export default function PortfolioPage() {
                     key={category}
                     type="button"
                     onClick={() => setActiveCategory(category)}
+                    aria-pressed={active}
                     className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                       active
                         ? "bg-white text-zinc-950"
@@ -493,15 +524,17 @@ export default function PortfolioPage() {
           <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
             {filteredProjects.map((project) => {
               const isExpanded = !!expandedIds[project.id];
+              const isFeatured = project.id === "youtube-claude";
+              const detailsId = `details-${project.id}`;
 
               return (
                 <SpotlightCard
                   key={project.id}
-                  className="flex flex-col justify-between p-6 hover:-translate-y-0.5"
+                  className={`flex flex-col justify-between p-6 ${isFeatured ? "md:col-span-2" : ""}`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
                         {t.projects.filters[project.category]}
                       </span>
 
@@ -526,12 +559,40 @@ export default function PortfolioPage() {
                       {project.summary}
                     </p>
 
+                    {isFeatured && (
+                      <ul aria-label={x.videosLabel} className="mt-4 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+                        {VIDEOS.map((video) => (
+                          <li key={video.id}>
+                            <a
+                              href={`https://www.youtube.com/watch?v=${video.id}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group block"
+                            >
+                              <Image
+                                src={`/yt/${video.id}.jpg`}
+                                alt=""
+                                width={1280}
+                                height={720}
+                                sizes="(min-width: 1024px) 260px, 50vw"
+                                className="aspect-video w-full rounded-lg border border-white/10 object-cover transition-colors group-hover:border-orange-400/60"
+                              />
+                              <span className="mt-1.5 block text-xs leading-snug text-zinc-400 group-hover:text-white">
+                                {video.title}
+                              </span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
                     {/* Smooth Accordion */}
                     <div
+                      id={detailsId}
                       className={`grid transition-all duration-300 ease-out ${
                         isExpanded
-                          ? "mt-4 grid-rows-[1fr] opacity-100"
-                          : "grid-rows-[0fr] opacity-0"
+                          ? "visible mt-4 grid-rows-[1fr] opacity-100"
+                          : "invisible grid-rows-[0fr] opacity-0"
                       }`}
                     >
                       <div className="overflow-hidden">
@@ -563,6 +624,8 @@ export default function PortfolioPage() {
                       <button
                         type="button"
                         onClick={() => toggleProject(project.id)}
+                        aria-expanded={isExpanded}
+                        aria-controls={detailsId}
                         className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-zinc-400 transition-colors hover:text-white"
                       >
                         {isExpanded
@@ -628,6 +691,52 @@ export default function PortfolioPage() {
                     {step.description}
                   </p>
                 </div>
+              ))}
+            </div>
+          </SpotlightCard>
+        </section>
+
+        {/* HOW THIS SITE WAS BUILT */}
+        <section id="how-built" className="mt-4">
+          <SpotlightCard className="p-6 sm:p-8">
+            <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">{x.build.title}</h2>
+            <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">{x.build.subtitle}</p>
+
+            <ol className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-3">
+              {x.build.steps.map((step) => (
+                <li key={step.title} className="rounded-xl border border-white/[0.07] bg-[#090A0F]/80 p-4">
+                  <span className="font-mono text-[11px] text-orange-400">{step.tag}</span>
+                  <h3 className="mt-2 text-sm font-semibold text-white sm:text-base">{step.title}</h3>
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-zinc-400">{step.text}</p>
+                </li>
+              ))}
+            </ol>
+
+            <h3 className="mt-6 text-sm font-semibold text-white">{x.build.fixedTitle}</h3>
+            <ul className="mt-3 space-y-2 text-[13.5px] leading-relaxed text-zinc-300">
+              {x.build.fixed.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-teal-400" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+              {[
+                { href: BUILD_LINKS.repo, label: x.build.repoCta },
+                { href: BUILD_LINKS.pull, label: x.build.pullCta },
+              ].map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-orange-400 hover:text-orange-300"
+                >
+                  {link.label}
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
               ))}
             </div>
           </SpotlightCard>
@@ -708,7 +817,7 @@ export default function PortfolioPage() {
                   href={LINKS.telegram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-400"
+                  className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-zinc-950 transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-400"
                 >
                   <Send className="h-4 w-4" />
                   {t.contact.telegramCta}
@@ -751,18 +860,13 @@ export default function PortfolioPage() {
 
       {/* Footer */}
       <footer className="relative z-10 border-t border-white/[0.07] py-6">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-4 font-mono text-xs text-zinc-500 sm:flex-row sm:items-center sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-4 font-mono text-xs text-zinc-400 sm:flex-row sm:items-center sm:px-6">
           <span>{t.footer.builtWith}</span>
           <span>{t.footer.location}</span>
         </div>
       </footer>
 
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        locale={locale}
-        onSelectLocale={setLocale}
-      />
+      <CommandPalette open={paletteOpen} onClose={closePalette} locale={locale} />
     </div>
   );
 }

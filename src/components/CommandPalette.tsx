@@ -11,13 +11,14 @@ import {
   Send,
   X,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { LINKS, type Locale } from "@/data/content";
+import { ROUTES } from "@/lib/site";
 
 interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
   locale: Locale;
-  onSelectLocale: (locale: Locale) => void;
 }
 
 interface CommandItem {
@@ -135,8 +136,9 @@ export default function CommandPalette({
   open,
   onClose,
   locale,
-  onSelectLocale,
 }: CommandPaletteProps) {
+  const router = useRouter();
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -192,7 +194,7 @@ export default function CommandPalette({
         group: l.groups.nav,
         label: l.navProjects,
         hint: "#projects",
-        keywords: "projects youtube blast radius mech royale studyos quickbite spendwise проекты",
+        keywords: "projects youtube blast radius mech royale quickbite spendwise проекты",
         icon: Compass,
         action: () => {
           onClose();
@@ -250,9 +252,9 @@ export default function CommandPalette({
       {
         id: "link-yt",
         group: l.groups.links,
-        label: "YouTube — History & Economics",
+        label: "YouTube — Border Economics",
         hint: "youtube.com",
-        keywords: "youtube video channel claude code ютуб канал",
+        keywords: "youtube video channel border economics claude code ютуб канал",
         icon: Play,
         action: () => {
           window.open(LINKS.youtube, "_blank", "noopener,noreferrer");
@@ -303,7 +305,7 @@ export default function CommandPalette({
         keywords: "language russian русский язык ru",
         icon: Globe,
         action: () => {
-          onSelectLocale("ru");
+          router.push(ROUTES.ru.path, { scroll: false });
           onClose();
         },
       },
@@ -315,7 +317,7 @@ export default function CommandPalette({
         keywords: "language english английский язык en",
         icon: Globe,
         action: () => {
-          onSelectLocale("en");
+          router.push(ROUTES.en.path, { scroll: false });
           onClose();
         },
       },
@@ -327,12 +329,12 @@ export default function CommandPalette({
         keywords: "language kazakh казахский қазақша тіл kz",
         icon: Globe,
         action: () => {
-          onSelectLocale("kz");
+          router.push(ROUTES.kz.path, { scroll: false });
           onClose();
         },
       },
     ],
-    [l, locale, onClose, onSelectLocale]
+    [l, locale, onClose, router]
   );
 
   const filtered = useMemo(() => {
@@ -358,6 +360,18 @@ export default function CommandPalette({
     setActiveIndex(0);
   }, [query]);
 
+  // Lock page scroll while open and give focus back to the opener on close.
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = overflow;
+      opener?.focus({ preventScroll: true });
+    };
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
 
@@ -365,6 +379,18 @@ export default function CommandPalette({
       if (e.key === "Escape") {
         e.preventDefault();
         onClose();
+      } else if (e.key === "Tab") {
+        const focusable = dialogRef.current?.querySelectorAll<HTMLElement>("input, button");
+        if (!focusable?.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       } else if (e.key === "ArrowDown") {
         e.preventDefault();
         setActiveIndex((prev) =>
@@ -377,7 +403,7 @@ export default function CommandPalette({
             ? 0
             : (prev - 1 + filtered.length) % filtered.length
         );
-      } else if (e.key === "Enter" && filtered[activeIndex]) {
+      } else if (e.key === "Enter" && e.target === inputRef.current && filtered[activeIndex]) {
         e.preventDefault();
         filtered[activeIndex].action();
       }
@@ -406,6 +432,10 @@ export default function CommandPalette({
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={l.placeholder}
         className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/12 bg-[#0E1018] shadow-[0_28px_70px_rgba(0,0,0,0.85)]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -418,12 +448,13 @@ export default function CommandPalette({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={l.placeholder}
-            className="w-full bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+            aria-label={l.placeholder}
+            className="w-full bg-transparent text-sm text-white placeholder:text-zinc-400 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer rounded-md p-1 text-zinc-500 transition-colors hover:bg-white/[0.06] hover:text-zinc-300"
+            className="cursor-pointer rounded-md p-1 text-zinc-400 transition-colors hover:bg-white/[0.06] hover:text-zinc-300"
             aria-label="Close command palette"
           >
             <X className="h-4 w-4" />
@@ -433,13 +464,13 @@ export default function CommandPalette({
         {/* Results */}
         <div className="max-h-[56vh] overflow-y-auto p-2">
           {groups.length === 0 ? (
-            <div className="py-10 text-center text-sm text-zinc-500">
+            <div className="py-10 text-center text-sm text-zinc-400">
               {l.empty}
             </div>
           ) : (
             groups.map((group) => (
               <div key={group.name} className="mb-2 last:mb-0">
-                <div className="px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                <div className="px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
                   {group.name}
                 </div>
                 <div className="space-y-0.5">
@@ -451,6 +482,7 @@ export default function CommandPalette({
                         key={item.id}
                         type="button"
                         onMouseEnter={() => setActiveIndex(flatIndex)}
+                        onFocus={() => setActiveIndex(flatIndex)}
                         onClick={item.action}
                         className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
                           active
@@ -461,13 +493,13 @@ export default function CommandPalette({
                         <span className="flex items-center gap-2.5">
                           <Icon
                             className={`h-4 w-4 shrink-0 ${
-                              active ? "text-orange-400" : "text-zinc-500"
+                              active ? "text-orange-400" : "text-zinc-400"
                             }`}
                           />
                           <span className="font-medium">{item.label}</span>
                         </span>
                         {item.hint && (
-                          <span className="font-mono text-[11px] text-zinc-500">
+                          <span className="font-mono text-[11px] text-zinc-400">
                             {item.hint}
                           </span>
                         )}
@@ -481,7 +513,7 @@ export default function CommandPalette({
         </div>
 
         {/* Footer keyboard hints */}
-        <div className="flex items-center justify-between border-t border-white/[0.07] bg-[#0A0C12] px-4 py-2 font-mono text-[11px] text-zinc-500">
+        <div className="flex items-center justify-between border-t border-white/[0.07] bg-[#0A0C12] px-4 py-2 font-mono text-[11px] text-zinc-400">
           <div className="flex items-center gap-3">
             <span>↑↓ {l.footerNav}</span>
             <span>↵ {l.footerSelect}</span>

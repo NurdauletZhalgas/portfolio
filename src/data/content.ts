@@ -162,10 +162,10 @@ export const CONTENT: Record<Locale, SiteContent> = {
       secondaryCta: "Проекты",
       youtubeSpotlight: {
         eyebrow: "Главный кейс · Claude Code",
-        title: "YouTube-канал об истории и экономике",
+        title: "Border Economics — YouTube-канал",
         description:
-          "Англоязычный канал для зарубежной аудитории. Ресёрч, структура сценариев, сбор данных и автоматизация продакшена полностью собраны с помощью Claude Code.",
-        metric: "3 long-form выпуска",
+          "Мой англоязычный канал о том, как старые границы до сих пор влияют на экономику. Ресёрч, факт-чек, сценарии, озвучка и визуал — пайплайн, который я выстроил с Claude Code.",
+        metric: "4 длинных видео + 2 Shorts",
         cta: "Смотреть канал на YouTube",
       },
       stats: [
@@ -180,9 +180,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
           sub: "База в SQL и данных",
         },
         {
-          label: "Портфолио",
-          value: "6 работ",
-          sub: "AI, хакатон и БД",
+          label: "Лучшее видео",
+          value: "14,7K",
+          sub: "просмотров на YouTube",
         },
       ],
     },
@@ -191,7 +191,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
       title: "Учусь через практику, код и реальные запуски",
       paragraphs: [
         "Учусь на 1 курсе Astana IT University по направлению «Анализ больших данных» (GPA 3.57). Люблю системную логику: реляционные базы данных, SQL, алгоритмы и чистую архитектуру.",
-        "Вне пар постоянно собираю проекты с AI-агентами: участвую в хакатонах, прототипирую веб-сервисы и автоматизирую продакшен контента на международную аудиторию. Быстро читаю чужой код и довожу задачи до рабочего результата.",
+        "Вне пар собираю проекты с AI-агентами: участвовал в Buildathon Ohio, веду англоязычный YouTube-канал и автоматизирую его продакшен. Разбираюсь в чужом коде и довожу задачи до рабочего результата.",
       ],
       educationTitle: "Образование",
       university: "Astana IT University",
@@ -219,9 +219,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
       eyebrow: "02 · Проекты",
       title: "Что я уже собирал и запускал",
       subtitle:
-        "Реальные работы: медиа-пайплайн на Claude Code, два трека на хакатоне Buildathon Ohio, AI-прототип и проектирование защищённых БД.",
+        "Мой YouTube-канал и его продакшен-пайплайн, два трека хакатона Buildathon Ohio и два учебных проекта по базам данных.",
       filters: {
-        all: "Все · 6",
+        all: "Все · 5",
         ai: "AI и контент",
         hackathon: "Хакатоны",
         university: "Базы данных",
@@ -232,17 +232,17 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "youtube-claude",
           category: "ai",
-          title: "YouTube-канал: History & Economics",
-          subtitle: "Полный продакшен-пайплайн на Claude Code для зарубежной аудитории",
+          title: "Border Economics",
+          subtitle: "YouTube-канал и продакшен-пайплайн на Claude Code",
           summary:
-            "Запустил англоязычный канал с длинными аналитическими видео об истории и экономике. Весь цикл — от глубокого ресёрча и сценариев до автоматизации сборки материалов — выстроен через Claude Code.",
+            "Англоязычный канал о том, как исчезнувшие границы и империи до сих пор видны в экономике. Путь каждого видео: ресёрч → факт-чек → сценарий → озвучка → визуал → монтаж.",
           details: [
-            "Выпущено 3 полноценных long-form ролика на английском языке для глобальной аудитории.",
-            "Claude Code задействован на всех этапах: сбор фактуры, структура нарратива, проверка данных и автоматизация рутины.",
-            "Доказывает умение превращать AI-инструменты в законченный продукт, ориентированный на международный рынок.",
+            "Опубликовано 4 длинных видео и 2 Shorts; лучшее — «This Country Is Still Split by a Dynasty That Died in 1918», около 14,7 тыс. просмотров (на 02.12.2026).",
+            "Озвучка генерируется Python-скриптом через API ElevenLabs, карты и графики — `matplotlib` и HTML/CSS-анимация с покадровым рендером в MP4.",
+            "Перед озвучкой каждый сценарий проходит факт-чек по списку спорных утверждений.",
           ],
           tags: ["Claude Code", "Content Engineering", "Global Audience", "Long-form"],
-          metric: "3 long-form видео",
+          metric: "14,7K просмотров",
           link: {
             label: "Открыть YouTube",
             url: LINKS.youtube,
@@ -254,11 +254,11 @@ export const CONTENT: Record<Locale, SiteContent> = {
           title: "Blast Radius — CI Test Sharding",
           subtitle: "Buildathon Ohio · Track 2",
           summary:
-            "Оптимизация прогона тестов по git-диффам для sqlglot: выбор минимального подмножества тестов и балансировка нагрузки по 8 параллельным воркерам без пропуска падений.",
+            "Решение хакатонной задачи: по git-диффу репозитория sqlglot выбрать, какие тесты запускать, и распределить их по параллельным воркерам (до 8).",
           details: [
             "Анализ патчей коммитов (`/data/commits/<id>.patch`) и исторических таймингов (`/data/tests.json`).",
             "Целевая функция: минимизировать время самого загруженного воркера (+2с за воркер, +300с штраф за пропущенный упавший тест).",
-            "Упаковано в воспроизводимый Docker-образ на Python со строгим JSON-выводом.",
+            "При сборке Docker-образа строится карта покрытия тестов; во время запуска патч разбирается через AST, выбранные тесты раскладываются по воркерам. Код написан вместе с AI-агентами.",
           ],
           tags: ["Python", "Docker", "Git Diff", "CI Optimization"],
           metric: "До 8 воркеров",
@@ -275,31 +275,16 @@ export const CONTENT: Record<Locale, SiteContent> = {
           summary:
             "Автономный соревновательный бот на Python с модульной навигацией по рельефу, экономикой апгрейдов и тактическим маневрированием.",
           details: [
-            "Чистое разделение модулей: `arena_map.py` (маршруты), `economy.py` (апгрейды и зоны снабжения), `mobility.py` (движение в бою).",
-            "На официальной проверке набрал 5.06 балла в среднем за 48 матчей (коммит `495ba6e`).",
-            "Контейнеризация в Linux Docker и верификация через официальный проверочный стенд.",
+            "Официальная оценка (16 − место, в среднем за 48 тренировочных матчей) выросла с 1,27 у первой версии до 5,06.",
+            "Каждое изменение проверялось официальным прогоном: 0,98 → 3,98 → 4,44 → 5,06. Более поздние идеи дали меньше, поэтому оставил лучшую версию (`495ba6e`).",
+            "Модули: `arena_map.py` (маршруты), `economy.py` (апгрейды и зоны снабжения), `mobility.py` (движение в бою). Запуск в Docker.",
           ],
           tags: ["Python", "Docker", "Game AI", "Pathfinding"],
-          metric: "5.06 / 48 матчей",
+          metric: "1,27 → 5,06",
           link: {
             label: "GitHub репо",
             url: LINKS.mechRoyale,
           },
-        },
-        {
-          id: "study-os",
-          category: "ai",
-          title: "StudyOS",
-          subtitle: "AI-прототип единого пространства для студентов",
-          summary:
-            "Экспериментальное веб-приложение, собранное в связке с AI-агентами: расписание, предметы, автогенерация квизов и встроенный локальный AI-тьютор.",
-          details: [
-            "Быстрый full-stack прототип для проверки скорости разработки сложных интерфейсов с ИИ.",
-            "Связка календаря, карточек дисциплин, генератора проверочных тестов и локальной LLM.",
-            "Честный статус — на паузе: проект дал практический опыт компоновки фич и работы с локальными моделями.",
-          ],
-          tags: ["AI Prototyping", "Local LLM", "Quiz Engine", "Web UI"],
-          status: "Прототип · на паузе",
         },
         {
           id: "spendwise",
@@ -357,7 +342,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           number: "03",
           title: "Ревью и отладка",
           description:
-            "Читаю сгенерированный код, проверяю типы, сборку, Docker и граничные кейсы перед коммитом.",
+            "Проверяю сборку, типы, Docker и граничные случаи; непонятные места разбираю до коммита.",
           toolTag: "Git & Build",
         },
         {
@@ -465,10 +450,10 @@ export const CONTENT: Record<Locale, SiteContent> = {
       secondaryCta: "Projects",
       youtubeSpotlight: {
         eyebrow: "Featured Case · Claude Code",
-        title: "History & Economics YouTube Channel",
+        title: "Border Economics — YouTube channel",
         description:
-          "English-language channel built for an international audience. Research, script architecture, data synthesis, and production automation powered by Claude Code.",
-        metric: "3 long-form videos",
+          "My English-language channel about how old borders still shape economies. Research, fact-checking, scripts, voiceover and visuals run through a pipeline I built with Claude Code.",
+        metric: "4 long videos + 2 Shorts",
         cta: "Watch on YouTube",
       },
       stats: [
@@ -483,9 +468,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
           sub: "Strong SQL & data core",
         },
         {
-          label: "Shipped",
-          value: "6 Projects",
-          sub: "AI, hackathons & DBs",
+          label: "Top video",
+          value: "14.7K",
+          sub: "views on YouTube",
         },
       ],
     },
@@ -494,7 +479,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
       title: "Learning fast through code, experiments, and shipping",
       paragraphs: [
         "I study Big Data Analysis at Astana IT University (Year 1, GPA 3.57). I enjoy structured problem solving — relational schemas, SQL queries, algorithms, and clean architecture.",
-        "Outside lectures, I build constantly with AI coding agents: competing in hackathons, prototyping web apps, and running an automated media pipeline for a global audience. Even in an unfamiliar stack, I read code carefully and push tasks to completion.",
+        "Outside lectures I build with AI coding agents: I entered Buildathon Ohio, run an English-language YouTube channel and automate its production. I dig into unfamiliar code and push tasks to a working result.",
       ],
       educationTitle: "Education",
       university: "Astana IT University",
@@ -522,9 +507,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
       eyebrow: "02 · Projects",
       title: "What I've built and launched",
       subtitle:
-        "Hands-on work spanning an end-to-end Claude Code media channel, two Buildathon Ohio tracks, an AI student prototype, and secure database systems.",
+        "My YouTube channel and its production pipeline, two Buildathon Ohio tracks, and two university database projects.",
       filters: {
-        all: "All · 6",
+        all: "All · 5",
         ai: "AI & Content",
         hackathon: "Hackathons",
         university: "Data & DB",
@@ -535,17 +520,17 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "youtube-claude",
           category: "ai",
-          title: "History & Economics YouTube Channel",
-          subtitle: "End-to-end Claude Code production pipeline for a global audience",
+          title: "Border Economics",
+          subtitle: "YouTube channel with a Claude Code production pipeline",
           summary:
-            "Created an English-language YouTube channel featuring long-form essays on history and economics. Powered every stage — deep research, script structuring, fact synthesis, and workflow automation — with Claude Code.",
+            "An English-language channel about how vanished borders and empires still show up in the economy. Every video goes: research → fact-check → script → voiceover → visuals → edit.",
           details: [
-            "Published 3 long-form videos aimed at international viewers.",
-            "Used Claude Code across topic research, narrative outlining, data organization, and production scripting.",
-            "Shows practical leverage with AI tools to deliver a finished, audience-facing product.",
+            "4 long videos and 2 Shorts published; the best one, “This Country Is Still Split by a Dynasty That Died in 1918”, has about 14.7K views (as of Dec 2, 2026).",
+            "A Python script generates the voiceover through the ElevenLabs API; maps and charts use `matplotlib` and HTML/CSS animation rendered frame by frame to MP4.",
+            "Every script is fact-checked against a list of disputable claims before voiceover.",
           ],
           tags: ["Claude Code", "Content Engineering", "Global Audience", "Long-form"],
-          metric: "3 long-form videos",
+          metric: "14.7K views",
           link: {
             label: "Open YouTube",
             url: LINKS.youtube,
@@ -557,11 +542,11 @@ export const CONTENT: Record<Locale, SiteContent> = {
           title: "Blast Radius — CI Test Sharding",
           subtitle: "Buildathon Ohio · Track 2",
           summary:
-            "Diff-driven CI optimization for sqlglot: select the minimal subset of tests per git patch and balance execution across up to 8 parallel workers without missing failures.",
+            "A hackathon challenge: given a git diff against sqlglot, pick which tests to run and split them across up to 8 parallel workers.",
           details: [
             "Parses unified git diffs (`/data/commits/<id>.patch`) and historical test durations (`/data/tests.json`).",
             "Optimizes score under strict trade-offs: slowest worker runtime, +2s per worker, and +300s penalty per missed failure.",
-            "Containerized in Python + Docker with deterministic JSON-lines output.",
+            "The Docker build creates a test coverage map; at run time the patch is analysed through the AST and the selected tests are packed onto workers. Written together with AI agents.",
           ],
           tags: ["Python", "Docker", "Git Diff", "CI Optimization"],
           metric: "Up to 8 workers",
@@ -578,31 +563,16 @@ export const CONTENT: Record<Locale, SiteContent> = {
           summary:
             "Autonomous Python battle-royale bot built with modular terrain pathfinding, upgrade economy, and combat mobility.",
           details: [
-            "Clean module split: `arena_map.py` (routing), `economy.py` (upgrades & supply rings), and `mobility.py` (encounter movement).",
-            "Scored 5.06 average points across 48 official practice matches (commit `495ba6e`).",
-            "Packaged with a reproducible Linux Dockerfile and verified against the official match runner.",
+            "The official score (16 − place, averaged over 48 practice matches) rose from 1.27 for the first version to 5.06.",
+            "Each change was measured by an official run: 0.98 → 3.98 → 4.44 → 5.06. Later ideas scored lower, so I kept the best version (`495ba6e`).",
+            "Modules: `arena_map.py` (routing), `economy.py` (upgrades and supply rings), `mobility.py` (movement in fights). Runs in Docker.",
           ],
           tags: ["Python", "Docker", "Game AI", "Pathfinding"],
-          metric: "5.06 / 48 matches",
+          metric: "1.27 → 5.06",
           link: {
             label: "GitHub Repo",
             url: LINKS.mechRoyale,
           },
-        },
-        {
-          id: "study-os",
-          category: "ai",
-          title: "StudyOS",
-          subtitle: "AI-built all-in-one student workspace prototype",
-          summary:
-            "Exploratory web platform built with AI agents: schedule calendar, course hub, automated quiz generation, and an integrated local AI tutor.",
-          details: [
-            "Built to explore rapid full-stack UI prototyping with AI coding assistants.",
-            "Combined study planning, practice quiz generation, and local LLM tutoring in one interface.",
-            "Currently paused — served as a practical sandbox for web architecture and local model trade-offs.",
-          ],
-          tags: ["AI Prototyping", "Local LLM", "Quiz Engine", "Web UI"],
-          status: "Prototype · paused",
         },
         {
           id: "spendwise",
@@ -660,7 +630,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           number: "03",
           title: "Verify & Debug",
           description:
-            "Read diffs line by line, run type/build/Docker checks, and handle edge cases before committing.",
+            "Run builds, type checks, Docker and edge cases; work through anything I don't understand before committing.",
           toolTag: "Git & Build",
         },
         {
@@ -768,10 +738,10 @@ export const CONTENT: Record<Locale, SiteContent> = {
       secondaryCta: "Жобалар",
       youtubeSpotlight: {
         eyebrow: "Негізгі кейс · Claude Code",
-        title: "Тарих және экономика туралы YouTube-арна",
+        title: "Border Economics — YouTube-арна",
         description:
-          "Шетелдік аудиторияға арналған ағылшын тілді арна. Зерттеу, сценарий құрылымы, дерек жинау және өндірісті автоматтандыру Claude Code арқылы жасалды.",
-        metric: "3 long-form видео",
+          "Ескі шекаралар экономикаға әлі де қалай әсер ететіні туралы ағылшын тілді арнам. Зерттеу, фактілерді тексеру, сценарий, дыбыстау және визуал — Claude Code көмегімен құрған пайплайным.",
+        metric: "4 ұзақ видео + 2 Shorts",
         cta: "YouTube-тан көру",
       },
       stats: [
@@ -786,9 +756,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
           sub: "SQL және деректер",
         },
         {
-          label: "Тәжірибе",
-          value: "6 жоба",
-          sub: "AI, хакатон және ДҚ",
+          label: "Үздік видео",
+          value: "14,7K",
+          sub: "YouTube қаралымы",
         },
       ],
     },
@@ -797,7 +767,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
       title: "Код, тәжірибе және нақты жобалар арқылы тез үйренемін",
       paragraphs: [
         "Astana IT University-де «Big Data Analysis» мамандығының 1-курсында оқимын (GPA 3.57). Реляциялық дерекқорлар, SQL, алгоритмдер және жүйелі логика маған қызық.",
-        "Сабақтан тыс уақытта AI-агенттермен үздіксіз жобалар жасаймын: хакатондарға қатысамын, веб-прототиптер жинаймын және халықаралық аудиторияға арналған медиа өндірісін автоматтандырамын.",
+        "Сабақтан тыс уақытта AI-агенттермен жобалар жасаймын: Buildathon Ohio хакатонына қатыстым, ағылшын тілді YouTube-арна жүргізіп, оның өндірісін автоматтандырамын. Бейтаныс кодты талдап, тапсырманы жұмыс істейтін нәтижеге жеткіземін.",
       ],
       educationTitle: "Білім",
       university: "Astana IT University",
@@ -825,9 +795,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
       eyebrow: "02 · Жобалар",
       title: "Құрастырған және іске қосқан жұмыстарым",
       subtitle:
-        "Claude Code медиа-пайплайны, Buildathon Ohio хакатонының екі трегі, AI-прототип және қорғалған дерекқор жүйелері.",
+        "YouTube-арнам мен оның өндіріс пайплайны, Buildathon Ohio хакатонының екі трегі және дерекқор бойынша екі оқу жобасы.",
       filters: {
-        all: "Барлығы · 6",
+        all: "Барлығы · 5",
         ai: "AI және контент",
         hackathon: "Хакатондар",
         university: "Дерекқорлар",
@@ -838,17 +808,17 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: "youtube-claude",
           category: "ai",
-          title: "YouTube-арна: History & Economics",
-          subtitle: "Шетелдік аудиторияға арналған толық Claude Code пайплайны",
+          title: "Border Economics",
+          subtitle: "YouTube-арна және Claude Code өндіріс пайплайны",
           summary:
-            "Тарих пен экономика туралы ұзақ сараптамалық видеолар шығаратын ағылшын тілді арна. Зерттеу мен сценарийден бастап материалдарды автоматтандыруға дейін Claude Code арқылы жасалды.",
+            "Жойылып кеткен шекаралар мен империялардың ізі экономикада әлі көрінетіні туралы ағылшын тілді арна. Әр видеоның жолы: зерттеу → фактілерді тексеру → сценарий → дыбыстау → визуал → монтаж.",
           details: [
-            "Халықаралық аудиторияға арналған 3 ұзақ (long-form) видео жарияланды.",
-            "Claude Code тақырыпты зерттеу, құрылымдау, дерек жинау және өндіріс қадамдарын автоматтандыруда қолданылды.",
-            "AI құралдарын дайын медиа-өнім жасауға тиімді қолдана алатынымды көрсетеді.",
+            "4 ұзақ видео мен 2 Shorts жарияланды; ең үздігі «This Country Is Still Split by a Dynasty That Died in 1918» — шамамен 14,7 мың қаралым (02.12.2026 жағдайы бойынша).",
+            "Дыбыстауды Python-скрипт ElevenLabs API арқылы жасайды; карталар мен графиктер — `matplotlib` және MP4-ке кадрлап рендерленетін HTML/CSS анимациясы.",
+            "Дыбыстау алдында әр сценарийдің даулы тұжырымдары тізім бойынша тексеріледі.",
           ],
           tags: ["Claude Code", "Content Engineering", "Global Audience", "Long-form"],
-          metric: "3 long-form видео",
+          metric: "14,7K қаралым",
           link: {
             label: "YouTube ашу",
             url: LINKS.youtube,
@@ -860,11 +830,11 @@ export const CONTENT: Record<Locale, SiteContent> = {
           title: "Blast Radius — CI Test Sharding",
           subtitle: "Buildathon Ohio · Track 2",
           summary:
-            "sqlglot үшін git-дифф бойынша тесттерді іріктеу және қате тестті өткізіп алмай 8 параллель воркерге оңтайлы бөлу.",
+            "Хакатон тапсырмасы: sqlglot репозиторийіндегі git-дифф бойынша қай тесттерді іске қосу керегін таңдап, оларды параллель воркерлерге (8-ге дейін) бөлу.",
           details: [
             "Коммит патчтары (`/data/commits/<id>.patch`) мен тест уақыттарын (`/data/tests.json`) талдау.",
             "Ең жүктелген воркер уақытын азайту (+2с әр воркерге, өткізіп алған қате тест үшін +300с айыппұл).",
-            "Python және Docker арқылы нақты JSON форматында жиналды.",
+            "Docker-образды жинау кезінде тесттердің қамту картасы құрылады; іске қосқанда патч AST арқылы талданып, таңдалған тесттер воркерлерге бөлінеді. Код AI-агенттермен бірге жазылды.",
           ],
           tags: ["Python", "Docker", "Git Diff", "CI Optimization"],
           metric: "8 воркерге дейін",
@@ -881,31 +851,16 @@ export const CONTENT: Record<Locale, SiteContent> = {
           summary:
             "Картада бағдарлау, апгрейд экономикасы және ұрыс маневрлері модульдік түрде жасалған автономды Python-бот.",
           details: [
-            "Модульдер: `arena_map.py` (маршруттау), `economy.py` (ресурстар мен аймақтар), `mobility.py` (шайқаста қозғалу).",
-            "48 ресми сынақ матчында орташа 5.06 ұпай жинады (`495ba6e` коммиті).",
-            "Linux Docker контейнерінде жиналып, ресми тексеру жүйесінен өтті.",
+            "Ресми баға (16 − орын, 48 жаттығу матчының орташасы) алғашқы нұсқадағы 1,27-ден 5,06-ға өсті.",
+            "Әр өзгеріс ресми сынақпен өлшенді: 0,98 → 3,98 → 4,44 → 5,06. Кейінгі идеялар төменірек нәтиже берді, сондықтан үздік нұсқаны қалдырдым (`495ba6e`).",
+            "Модульдер: `arena_map.py` (маршруттар), `economy.py` (апгрейдтер мен жабдықтау аймақтары), `mobility.py` (шайқастағы қозғалыс). Docker-де іске қосылады.",
           ],
           tags: ["Python", "Docker", "Game AI", "Pathfinding"],
-          metric: "5.06 / 48 матч",
+          metric: "1,27 → 5,06",
           link: {
             label: "GitHub репо",
             url: LINKS.mechRoyale,
           },
-        },
-        {
-          id: "study-os",
-          category: "ai",
-          title: "StudyOS",
-          subtitle: "Студенттерге арналған AI-прототип платформа",
-          summary:
-            "AI-агенттермен жасалған оқу кеңістігінің прототипі: кесте, пәндер, квиз генераторы және локалды AI-тьютор.",
-          details: [
-            "AI көмегімен күрделі full-stack интерфейсті жылдам жинау тәжірибесі.",
-            "Күнтізбе, тест құрастыру және локалды LLM көмекшісі біріктірілді.",
-            "Қазір кідіртілген — веб-архитектура мен локалды модельдерді іс жүзінде түсінуге мүмкіндік берді.",
-          ],
-          tags: ["AI Prototyping", "Local LLM", "Quiz Engine", "Web UI"],
-          status: "Прототип · кідіртілген",
         },
         {
           id: "spendwise",
@@ -963,7 +918,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           number: "03",
           title: "Кодты тексеру",
           description:
-            "Генерацияланған кодты оқып, типтерді, билд пен Docker-ді коммит алдында тексеремін.",
+            "Билдті, типтерді, Docker-ді және шекті жағдайларды тексеремін; түсініксіз тұстарын коммитке дейін талдаймын.",
           toolTag: "Git & Build",
         },
         {
