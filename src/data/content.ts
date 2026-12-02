@@ -165,7 +165,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         title: "Border Economics — YouTube-канал",
         description:
           "Мой англоязычный канал о том, как старые границы до сих пор влияют на экономику. Ресёрч, факт-чек, сценарии, озвучка и визуал — пайплайн, который я выстроил с Claude Code.",
-        metric: "4 длинных видео + 2 Shorts",
+        metric: "4 видео + 2 Shorts",
         cta: "Смотреть канал на YouTube",
       },
       stats: [
@@ -357,7 +357,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           title: "AI и агентные системы",
           description:
-            "Исследую, как новые AI-инструменты дают небольшим продуктовым командам скорость целого отдела.",
+            "Исследую, как новые AI-инструменты помогают небольшим продуктовым командам работать быстрее.",
         },
         {
           title: "Контент-мейкинг",
@@ -449,7 +449,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         title: "Border Economics — YouTube channel",
         description:
           "My English-language channel about how old borders still shape economies. Research, fact-checking, scripts, voiceover and visuals run through a pipeline I built with Claude Code.",
-        metric: "4 long videos + 2 Shorts",
+        metric: "4 videos + 2 Shorts",
         cta: "Watch on YouTube",
       },
       stats: [
@@ -641,7 +641,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           title: "AI & Agentic Systems",
           description:
-            "Exploring how modern coding agents let small teams build and iterate at 10x speed.",
+            "Exploring how modern coding agents let small teams build and iterate much faster.",
         },
         {
           title: "Content Making",
@@ -733,7 +733,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         title: "Border Economics — YouTube-арна",
         description:
           "Ескі шекаралар экономикаға әлі де қалай әсер ететіні туралы ағылшын тілді арнам. Зерттеу, фактілерді тексеру, сценарий, дыбыстау және визуал — Claude Code көмегімен құрған пайплайным.",
-        metric: "4 ұзақ видео + 2 Shorts",
+        metric: "4 видео + 2 Shorts",
         cta: "YouTube-тан көру",
       },
       stats: [

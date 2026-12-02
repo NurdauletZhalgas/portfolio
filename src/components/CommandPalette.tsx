@@ -166,7 +166,7 @@ export default function CommandPalette({
         id: "cv-ru",
         group: l.groups.cv,
         label: l.cvRu,
-        hint: "1 стр · A4",
+        hint: "1 page · A4",
         keywords: "cv resume pdf download russian резюме скачать түйіндеме",
         icon: Download,
         action: () => {
@@ -360,6 +360,11 @@ export default function CommandPalette({
     setActiveIndex(0);
   }, [query]);
 
+  // Keep the highlighted command visible while moving with the arrow keys.
+  useEffect(() => {
+    dialogRef.current?.querySelector("[data-active]")?.scrollIntoView({ block: "nearest" });
+  }, [activeIndex]);
+
   // Lock page scroll while open and give focus back to the opener on close.
   useEffect(() => {
     if (!open) return;
@@ -481,6 +486,7 @@ export default function CommandPalette({
                       <button
                         key={item.id}
                         type="button"
+                        data-active={active || undefined}
                         onMouseEnter={() => setActiveIndex(flatIndex)}
                         onFocus={() => setActiveIndex(flatIndex)}
                         onClick={item.action}

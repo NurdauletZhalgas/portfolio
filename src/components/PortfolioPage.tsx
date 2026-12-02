@@ -333,7 +333,7 @@ export default function PortfolioPage({ locale }: { locale: Locale }) {
                       <Play className="h-3 w-3 fill-current" />
                       {t.hero.youtubeSpotlight.eyebrow}
                     </span>
-                    <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">
+                    <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">
                       {t.hero.youtubeSpotlight.metric}
                     </span>
                   </div>
