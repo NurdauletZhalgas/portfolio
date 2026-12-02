@@ -274,6 +274,18 @@ export default function CommandPalette({
         },
       },
       {
+        id: "link-title-check",
+        group: l.groups.links,
+        label: "Title Check (demo)",
+        hint: "Next.js · Firebase · Stripe · Trigger.dev",
+        keywords: "title check demo stripe firebase trigger payment webhook",
+        icon: ArrowUpRight,
+        action: () => {
+          window.open(LINKS.titleCheck, "_blank", "noopener,noreferrer");
+          onClose();
+        },
+      },
+      {
         id: "link-blast",
         group: l.groups.links,
         label: "Blast Radius (Buildathon Ohio)",

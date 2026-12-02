@@ -133,6 +133,7 @@ export const LINKS = {
   youtube: "https://www.youtube.com/channel/UC_FNaHzV493o0yFAP05hAKQ",
   blastRadius: "https://github.com/NurdauletZhalgas/Blast-radius",
   mechRoyale: "https://github.com/NurdauletZhalgas/Mech-Royale-Bot",
+  titleCheck: "https://title-check-mu.vercel.app",
 } as const;
 
 export const CONTENT: Record<Locale, SiteContent> = {
@@ -219,9 +220,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
       eyebrow: "02 · Проекты",
       title: "Что я уже собирал и запускал",
       subtitle:
-        "Мой YouTube-канал и его продакшен-пайплайн, два трека хакатона Buildathon Ohio и два учебных проекта по базам данных.",
+        "Мой YouTube-канал и его продакшен-пайплайн, демо платёжной цепочки, два трека хакатона Buildathon Ohio и два учебных проекта по базам данных.",
       filters: {
-        all: "Все · 5",
+        all: "Все · 6",
         ai: "AI и контент",
         hackathon: "Хакатоны",
         university: "Базы данных",
@@ -242,6 +243,21 @@ export const CONTENT: Record<Locale, SiteContent> = {
           link: {
             label: "Открыть YouTube",
             url: LINKS.youtube,
+          },
+        },
+        {
+          id: "title-check",
+          category: "ai",
+          title: "Title Check",
+          subtitle: "Демо · Next.js, Firebase, Stripe, Trigger.dev",
+          summary:
+            "Вход через Google, тестовая оплата Stripe, подписанный вебхук и фоновая задача: отчёт появляется на странице сам.",
+          details: [],
+          tags: ["Next.js", "Firebase", "Stripe", "Trigger.dev"],
+          metric: "Отчёт за 0,6 с после оплаты",
+          link: {
+            label: "Открыть демо",
+            url: LINKS.titleCheck,
           },
         },
         {
@@ -503,9 +519,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
       eyebrow: "02 · Projects",
       title: "What I've built and launched",
       subtitle:
-        "My YouTube channel and its production pipeline, two Buildathon Ohio tracks, and two university database projects.",
+        "My YouTube channel and its production pipeline, a payment pipeline demo, two Buildathon Ohio tracks, and two university database projects.",
       filters: {
-        all: "All · 5",
+        all: "All · 6",
         ai: "AI & Content",
         hackathon: "Hackathons",
         university: "Data & DB",
@@ -526,6 +542,21 @@ export const CONTENT: Record<Locale, SiteContent> = {
           link: {
             label: "Open YouTube",
             url: LINKS.youtube,
+          },
+        },
+        {
+          id: "title-check",
+          category: "ai",
+          title: "Title Check",
+          subtitle: "Demo · Next.js, Firebase, Stripe, Trigger.dev",
+          summary:
+            "Google sign-in, a Stripe test payment, a signed webhook and a background job: the report appears on the page by itself.",
+          details: [],
+          tags: ["Next.js", "Firebase", "Stripe", "Trigger.dev"],
+          metric: "Report 0.6 s after payment",
+          link: {
+            label: "Open demo",
+            url: LINKS.titleCheck,
           },
         },
         {
@@ -787,9 +818,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
       eyebrow: "02 · Жобалар",
       title: "Құрастырған және іске қосқан жұмыстарым",
       subtitle:
-        "YouTube-арнам мен оның өндіріс пайплайны, Buildathon Ohio хакатонының екі трегі және дерекқор бойынша екі оқу жобасы.",
+        "YouTube-арнам мен оның өндіріс пайплайны, төлем тізбегінің демосы, Buildathon Ohio хакатонының екі трегі және дерекқор бойынша екі оқу жобасы.",
       filters: {
-        all: "Барлығы · 5",
+        all: "Барлығы · 6",
         ai: "AI және контент",
         hackathon: "Хакатондар",
         university: "Дерекқорлар",
@@ -810,6 +841,21 @@ export const CONTENT: Record<Locale, SiteContent> = {
           link: {
             label: "YouTube ашу",
             url: LINKS.youtube,
+          },
+        },
+        {
+          id: "title-check",
+          category: "ai",
+          title: "Title Check",
+          subtitle: "Демо · Next.js, Firebase, Stripe, Trigger.dev",
+          summary:
+            "Google арқылы кіру, Stripe тестілік төлемі, қолтаңбалы вебхук және фондық тапсырма: есеп бетте өзі шығады.",
+          details: [],
+          tags: ["Next.js", "Firebase", "Stripe", "Trigger.dev"],
+          metric: "Төлемнен кейін 0,6 с",
+          link: {
+            label: "Демоны ашу",
+            url: LINKS.titleCheck,
           },
         },
         {
